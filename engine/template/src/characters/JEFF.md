@@ -134,6 +134,31 @@ It also writes `<name>.cmp.png` (old | new | old over new) and `<name>.jeff.svg`
 the 200 x 160 Figma frame, for the Form Cue masters). The top views, hand close-ups and the pace
 gauge have no rig Jeff and keep the old art.
 
+**Lesson pictures.** The Jeff in the app's lesson art blocks (`ios/lesson-art/<lesson>/A_*.svg`, SVG
+exports from Figma) is also this rig (Fahad, 2026-12-09). `lessons.mjs` keeps each block, cuts the
+old Jeff layers and draws the rig's Jeff in the same layer position. The `lessons-*.tsx` groups
+(`lessons.tsx` lists them all) give per block the old layers to cut (`cut`: Figma id, `@g:N` or
+`@kids:N:a-b`), layers inside the cut to keep (`keep`; green `#159447` arrows are kept by
+themselves), the drawing, and the place: `auto` fits the old figure's box, `page` uses the block
+units. Gym-goers keep their own tee colour (`recolor`). Flat image blocks use `cover` and `box`.
+`lesson-lib.tsx` has the shared helpers (`page`, `side`, `pushUp`).
+
+```
+node lessons.mjs --art "<app repo>/ios/lesson-art" --assets "<app repo>/ios/assets" --out out [--lessons lessons-curls.tsx] [--only A_s4-l1_1_0] [--from <original lesson-art>] [--install]
+```
+
+The lesson Form cue frames are scaled copies of the 200 x 160 Form Cue frame. `lesson-cues.mjs`
+puts the approved cue art from `cues.mjs` (its `<name>.svg` output) into each frame's `Figure`
+group, without the view label (`LESSON_CUES` maps block and frame to cue):
+
+```
+node lesson-cues.mjs --cues <cues.mjs out> --art "<app repo>/ios/lesson-art" --out out [--from <original lesson-art>] [--install]
+```
+
+A fresh Figma export of a lesson block brings the old Jeff back: run both tools with `--install`
+after each export. Use `--from` with an untouched export, because the tools cut the old Jeff by its
+Figma layers.
+
 ## Scale and placement
 
 - On a 1080 x 1920 reel, use scale **4.4** (about 710 px tall when upright), with the floor at y 1450.
