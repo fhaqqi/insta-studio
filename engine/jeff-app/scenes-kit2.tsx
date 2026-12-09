@@ -68,9 +68,10 @@ const BandLoop: React.FC<{ x0: number; x1: number; y: number; h: number }> = ({ 
 );
 
 // Parallel bars: Jeff between the bars. The near bar is drawn again over him, then his near hand again on top.
-const dip = side(262, 445, 1.8, (u) => ({
-  hip: u(254, 223), torso: -80, arm: 0, hands: [u(284, 232), u(278, 222)], elbowDir: [[-1, 0], [-1, 0]],
-  feet: [...u(214, 300), ...u(208, 296)] as any, footRot: [55, 55], head: 0, shadow: null,
+// Jeff drawn larger against the bars (Fahad, 2026-12-09: the bars were too big and Jeff too small).
+const dip = side(262, 445, 2.9, (u) => ({
+  hip: u(270, 214), torso: -85, arm: 0, hands: [u(284, 236), u(278, 226)], elbowDir: [[-1, 0], [-1, 0]],
+  feet: [...u(186, 318), ...u(180, 314)] as any, kneeDir: [[1, 0.2], [1, 0.2]], footRot: [55, 55], head: 0, shadow: null,
 }));
 const NearBar = () => (
   <g>
@@ -109,7 +110,7 @@ export const SCENES: Scene[] = [
       <EqG name="leg-extension" x={0} y={0} w={600} />
       {side(460, 485, 3.2, (u) => ({
         hip: u(282, 322), torso: -117, arm: 0, hands: [u(292, 356), u(288, 356)], elbowDir: [[-1, 0.2], [-1, 0.2]],
-        feet: [...u(460, 458), ...u(454, 460)] as any, footRot: [-40, -40], head: -4, shadow: null,
+        feet: [...u(460, 458), ...u(454, 460)] as any, footRot: [-40, -40], head: 0, shadow: null,
       }))}
       <Pad x={355} y={293} r={21} />
       <Pad x={485} y={440} r={22} />
@@ -122,7 +123,7 @@ export const SCENES: Scene[] = [
       <EqG name="lying-leg-curl" x={0} y={0} w={600} />
       {side(452, 360, 1.9, (u) => ({
         hip: u(318, 302), torso: 7, arm: 0, hands: [u(182, 352), u(178, 352)], elbowDir: [[0, -1], [0, -1]],
-        feet: [...u(452, 322), ...u(446, 322)] as any, kneeDir: [[0, 1], [0, 1]], footRot: [90, 90], shadow: null,
+        feet: [...u(452, 322), ...u(446, 322)] as any, kneeDir: [[0, 1], [0, 1]], footRot: [90, 90], head: 78, shadow: null,
       }), { flip: true })}
     </g>
   )),
@@ -141,10 +142,10 @@ export const SCENES: Scene[] = [
   // Dip support at the top: arms straight, body between the bars, knees bent, feet behind.
   kit("parallel-bars", (
     <g>
-      <EqG name="parallel-bars" x={0} y={0} w={600} />
+      <g transform="translate(282 0) scale(0.62 1) translate(-282 0)"><EqG name="parallel-bars" x={0} y={0} w={600} /></g>
       {dip}
-      <NearBar />
-      <clipPath id="pb-hand"><rect x={280} y={214} width={18} height={34} rx={6} /></clipPath>
+      <g transform="translate(282 0) scale(0.62 1) translate(-282 0)"><NearBar /></g>
+      <clipPath id="pb-hand"><rect x={270} y={206} width={32} height={50} rx={10} /></clipPath>
       <g clipPath="url(#pb-hand)">{dip}</g>
     </g>
   )),
@@ -237,7 +238,7 @@ export const SCENES: Scene[] = [
       <EqG name="sled" x={185} y={105} w={450} />
       {side(150, 426, 1.7, (u) => ({
         hip: [70, 80], torso: -38, arm: 0, hands: [u(270, 232), u(266, 236)], elbowDir: [[0, 1], [0, 1]],
-        feet: [86, 142, 28, 137], footRot: [0, 40], head: -10, shadow: [72, 40],
+        feet: [86, 142, 28, 137], footRot: [0, 40], head: 40, shadow: [72, 40],
       }))}
     </g>
   )),
@@ -248,20 +249,23 @@ export const SCENES: Scene[] = [
       <EqG name="smith-machine" x={0} y={0} w={600} />
       {side(322, 497, 2.2, (u) => ({
         hip: [u(318, 0)[0], 72], torso: -88, arm: 0, hands: [u(292, 232), u(288, 234)], elbowDir: [[-1, 0.6], [-1, 0.6]],
-        head: 0, shadow: [88, 26],
-      }))}
+        head: 0, shadow: [84, 26],
+      }), { flip: true })}
     </g>
   )),
 
   // Back squat in the rack: thighs level, the bar on the upper back.
   kit("squat-rack", (() => {
-    const j = at(250, 492, 2.4);
+    const j = at(318, 492, 2.4);
     return (
       <g>
         <EqG name="squat-rack" x={0} y={0} w={600} />
         <j.On>
-          <S p={{ hip: [64, 101], torso: -47, arm: 0, hands: [[85, 70], [82, 71]], elbowDir: [[-0.4, 1], [-0.4, 1]], feet: [88, 142, 83, 142], shadow: [84, 26], head: 6 }} />
-          <PlateEnd x={84} y={66} r={16} />
+          {/* Jeff faces left (Fahad, 2026-12-09): the squat mirrored across x 86. */}
+          <g transform="translate(172 0) scale(-1 1)">
+            <S p={{ hip: [64, 101], torso: -47, arm: 0, hands: [[85, 70], [82, 71]], elbowDir: [[-0.4, 1], [-0.4, 1]], feet: [88, 142, 83, 142], shadow: [84, 26], head: 6 }} />
+            <PlateEnd x={84} y={66} r={16} />
+          </g>
         </j.On>
       </g>
     );
@@ -281,7 +285,7 @@ export const SCENES: Scene[] = [
   // Trap bar deadlift, bottom: hips back, flat back, arms straight, hands on the handles.
   kit("trap-bar", (
     <g>
-      <S p={{ hip: [56, 108], torso: -36, arm: 0, hands: [[89, 129], [86, 129]], elbowDir: [[-1, 0], [-1, 0]], feet: [86, 142, 82, 142], head: 14, shadow: null }} />
+      <S p={{ hip: [56, 108], torso: -36, arm: 0, hands: [[89, 129], [86, 129]], elbowDir: [[-1, 0], [-1, 0]], feet: [86, 142, 82, 142], head: 46, shadow: null }} />
       <EqG name="trap-bar" x={30.5} y={71.8} w={115} />
     </g>
   )),
@@ -326,7 +330,7 @@ export const SCENES: Scene[] = [
       <EqG name="yoga-mat" x={32} y={234} w={260} />
       {side(500, 395, 2.6, () => ({
         hip: [18, 140], torso: -29, arm: 0, hands: [[90, 126], [87, 127]], elbowDir: [[0, -1], [0, -1]],
-        feet: [88, 138, 84, 138], kneeDir: [[0, -1], [0, -1]], footRot: [-80, -80], head: 14, shadow: null,
+        feet: [88, 138, 84, 138], kneeDir: [[0, -1], [0, -1]], footRot: [-80, -80], head: 52, shadow: null,
       }))}
     </g>
   )),

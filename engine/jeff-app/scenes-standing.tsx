@@ -27,11 +27,11 @@ export const SCENES: Scene[] = [
   },
   {
     name: "jeff-dumbbell-hinge", bg: disc("jeff-dumbbell-hinge"),
-    draw: <S p={{ hip: [64, 84], torso: -30, arm: 0, armFar: 0, feet: [84, 142, 80, 142], handProps: [DBend, DBend], head: 0 }} />,
+    draw: <S p={{ hip: [64, 84], torso: -30, arm: 0, armFar: 0, feet: [84, 142, 80, 142], handProps: [DBend, DBend], head: 54 }} />,
   },
   {
     name: "jeff-dumbbell-row", bg: disc("jeff-dumbbell-row"),
-    draw: <S p={{ hip: [64, 84], torso: -30, arm: 0, hands: [[80, 72], [78, 74]], elbowDir: [[-1, -1], [-1, -1]], feet: [84, 142, 80, 142], handProps: [DBend, DBend], head: 0 }} />,
+    draw: <S p={{ hip: [64, 84], torso: -30, arm: 0, hands: [[80, 72], [78, 74]], elbowDir: [[-1, -1], [-1, -1]], feet: [84, 142, 80, 142], handProps: [DBend, DBend], head: 54 }} />,
   },
   {
     name: "jeff-farmers-march", bg: disc("jeff-farmers-march"),
@@ -55,7 +55,7 @@ export const SCENES: Scene[] = [
   },
   {
     name: "jeff-kettlebell-hinge", bg: disc("jeff-kettlebell-hinge"),
-    draw: <S p={{ hip: [64, 84], torso: -30, arm: 0, hands: [[93, 110], [91, 110]], feet: [84, 142, 80, 142], handProps: [<Kettlebell r={9} />, null], head: 0 }} />,
+    draw: <S p={{ hip: [64, 84], torso: -30, arm: 0, hands: [[93, 110], [91, 110]], feet: [84, 142, 80, 142], handProps: [<Kettlebell r={9} />, null], head: 54 }} />,
   },
   {
     name: "jeff-lunge", bg: disc("jeff-lunge"),

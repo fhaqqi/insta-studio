@@ -56,7 +56,7 @@ export const SCENES: Scene[] = [
     draw: (() => {
       const hip: P = [60, LY]; const torso = -180; const sh = shoulder(hip, torso);
       const a = along(hip, -48, 71.6), b = along(hip, -51, 71.6);
-      return <S p={{ hip, torso, arm: 0, hands: [[sh[0] + 44, 144], [sh[0] + 42, 144]], elbowDir: [[0, 1], [0, 1]], feet: [a[0], a[1], b[0], b[1]], footRot: [-60, -60], head: -90, shadow: [50, 56] }} />;
+      return <S p={{ hip, torso, arm: 0, hands: [[sh[0] + 44, 144], [sh[0] + 42, 144]], elbowDir: [[0, 1], [0, 1]], feet: [a[0], a[1], b[0], b[1]], footRot: [-130, -132], head: -90, shadow: [50, 56] }} />;
     })(),
   },
   // ---- face down ----
@@ -65,7 +65,7 @@ export const SCENES: Scene[] = [
     name: "jeff-plank", bg: disc("jeff-plank"),
     draw: (() => {
       const p = plank(60, 133, 145, 22); const sh = shoulder(p.hip, p.torso);
-      return <S p={{ ...p, hands: [[sh[0] + 22, 145], [sh[0] + 19, 145]], elbowDir: [[0, 1], [0, 1]] }} />;
+      return <S p={{ ...p, hands: [[sh[0] + 22, 145], [sh[0] + 19, 145]], elbowDir: [[0, 1], [0, 1]], head: (p.torso + 90) * 0.9 }} />;
     })(),
   },
   {
@@ -74,7 +74,7 @@ export const SCENES: Scene[] = [
     draw: (() => {
       const hip: P = [70, 106]; const torso = -4; const sh = shoulder(hip, torso);
       const ext = along(hip, 182, 71.6);
-      return <S p={{ hip, torso, arm: 104, armFar: 0, hands: [null, [sh[0] - 1, 143]], elbowDir: [[-1, 0], [-1, 0]], feet: [hip[0] - 34, 145, ext[0], ext[1]], kneeDir: [[0, 1], [0, 1]], footRot: [175, 80], head: 28, shadow: [80, 60] }} />;
+      return <S p={{ hip, torso, arm: 104, armFar: 0, hands: [null, [sh[0] - 1, 143]], elbowDir: [[-1, 0], [-1, 0]], feet: [hip[0] - 34, 145, ext[0], ext[1]], kneeDir: [[0, 1], [0, 1]], footRot: [175, 80], head: 78, shadow: [80, 60] }} />;
     })(),
   },
   {
@@ -82,7 +82,7 @@ export const SCENES: Scene[] = [
     name: "jeff-knee-push-up", bg: disc("jeff-knee-push-up"),
     draw: (() => {
       const k = kneePlank(40, 112); const w: P = [k.sh[0] + 2, 143];
-      return <Flip><S p={{ hip: k.hip, torso: k.torso, arm: 0, hands: [w, [w[0] - 4, 143]], elbowDir: [[-1, 0.2], [-1, 0.2]], feet: [16, 126, 13, 128], kneeDir: [[0, 1], [0, 1]], footRot: [130, 130], head: 12, shadow: [70, 54] }} /></Flip>;
+      return <Flip><S p={{ hip: k.hip, torso: k.torso, arm: 0, hands: [w, [w[0] - 4, 143]], elbowDir: [[-1, 0.2], [-1, 0.2]], feet: [16, 126, 13, 128], kneeDir: [[0, 1], [0, 1]], footRot: [130, 130], head: (k.torso + 90) * 0.9, shadow: [70, 54] }} /></Flip>;
     })(),
   },
   {
@@ -90,7 +90,7 @@ export const SCENES: Scene[] = [
     name: "jeff-incline-push-up", bg: disc("jeff-incline-push-up"),
     draw: (() => {
       const p = plank(60, 136, 104, 4); const sh = shoulder(p.hip, p.torso);
-      return <Flip><g><Bench x0={sh[0] - 22} x1={sh[0] + 50} top={106} /><S p={{ ...p, footRot: [50, 50], head: 14, shadow: [70, 40] }} /></g></Flip>;
+      return <Flip><g><Bench x0={sh[0] - 22} x1={sh[0] + 50} top={106} /><S p={{ ...p, footRot: [50, 50], head: (p.torso + 90) * 0.85, shadow: [70, 40] }} /></g></Flip>;
     })(),
   },
   {
@@ -107,7 +107,7 @@ export const SCENES: Scene[] = [
     name: "jeff-prone-leg-curl", bg: disc("jeff-prone-leg-curl"),
     draw: (() => {
       const hip: P = [60, 137]; const torso = 0; const sh = shoulder(hip, torso);
-      return <Flip><S p={{ hip, torso, arm: 0, hands: [[sh[0] + 20, 145], [sh[0] + 18, 145]], elbowDir: [[1, 1], [1, 1]], feet: [hip[0] - 40, 104, hip[0] - 70, 145], kneeDir: [[0, 1], [0, 1]], footRot: [180, 178], head: 20, shadow: [40, 60] }} /></Flip>;
+      return <Flip><S p={{ hip, torso, arm: 0, hands: [[sh[0] + 20, 145], [sh[0] + 18, 145]], elbowDir: [[1, 1], [1, 1]], feet: [hip[0] - 40, 104, hip[0] - 70, 145], kneeDir: [[0, 1], [0, 1]], footRot: [180, 178], head: 80, shadow: [40, 60] }} /></Flip>;
     })(),
   },
   // ---- seated ----
@@ -133,7 +133,7 @@ export const SCENES: Scene[] = [
     name: "jeff-seated-forward-fold", bg: disc("jeff-seated-forward-fold"),
     draw: (() => {
       const hip: P = [50, 138]; const torso = -28;
-      return <S p={{ hip, torso, arm: 0, hands: [[hip[0] + 76, 136], [hip[0] + 72, 137]], elbowDir: [[0, 1], [0, 1]], feet: [hip[0] + 71, 143, hip[0] + 68, 143], footRot: [-80, -80], head: -10, shadow: [86, 52] }} />;
+      return <S p={{ hip, torso, arm: 0, hands: [[hip[0] + 76, 136], [hip[0] + 72, 137]], elbowDir: [[0, 1], [0, 1]], feet: [hip[0] + 71, 143, hip[0] + 68, 143], footRot: [-80, -80], head: 50, shadow: [86, 52] }} />;
     })(),
   },
   // ---- kneeling and standing ----

@@ -49,19 +49,22 @@ export const SCENES: Scene[] = [
     hip: u(300, 350), torso: -60, arm: 0, hands: [u(352, 236), u(346, 238)], elbowDir: [[1, 0.6], [1, 0.6]],
     feet: ft(u(410, 442), u(402, 442)), shadow: null, head: 5,
   }), 0.6)),
-  kit("assisted-pull-up-and-dip", JS(2.0, (u) => ({
+  // Jeff faces left, toward the weight stack: the pose mirrored across his hip line (Fahad, 2026-12-09).
+  kit("assisted-pull-up-and-dip", <g transform="translate(644 0) scale(-1 1)">{JS(2.0, (u) => ({
     hip: u(322, 288), torso: -86, arm: 0, hands: [u(392, 142), u(386, 146)], elbowDir: [[1, 0], [1, 0]],
     feet: ft(u(262, 360), u(256, 360)), footRot: [80, 80], shadow: null, head: -15,
-  }))),
+  }))}</g>),
   kit("back-extension", JS(2.75, (u) => {
-    const H = u(288, 164), A = u(140, 300);
+    // Feet planted flat on the slanted foot plate (its top runs at 45 degrees), calves under the roller,
+    // thighs on the hip pad (Fahad, 2026-12-09).
+    const H = u(261, 191), A = u(124, 329);
     const d = [H[0] - A[0], H[1] - A[1]], L = Math.hypot(d[0], d[1]), t = (Math.atan2(d[1], d[0]) * 180) / Math.PI;
     const dir = [d[0] / L, d[1] / L], fr = [-dir[1], dir[0]];
     const SH: P = [H[0] + dir[0] * 39, H[1] + dir[1] * 39];
     const hand = (k: number): P => [SH[0] + fr[0] * 15 - dir[0] * (4 + k), SH[1] + fr[1] * 15 - dir[1] * (4 + k)];
     return {
       hip: H, torso: t, arm: 0, hands: [hand(0), hand(2)], elbowDir: [[fr[0] - dir[0], fr[1] - dir[1]], [fr[0] - dir[0], fr[1] - dir[1]]],
-      feet: ft(A, [A[0] - 3, A[1]]), footRot: [t + 90 - 90, t], shadow: null,
+      feet: ft(A, [A[0] - 2, A[1] - 2]), footRot: [45, 45], head: (t + 90) * 0.85, shadow: null,
     };
   })),
   kit("cable-row", JS(2.6, (u) => ({
@@ -97,8 +100,9 @@ export const SCENES: Scene[] = [
     feet: ft(u(427, 316), u(420, 322)), kneeDir: [[0.3, -1], [0.3, -1]], footRot: [-41, -41], shadow: null, head: -25,
   }))),
   kit("hip-abductor-and-adductor", JS(2.2, (u) => ({
-    hip: u(296, 370), torso: -105, arm: 10, elbow: 50, armFar: 4, elbowFar: 50,
-    feet: ft(u(450, 440), u(442, 442)), kneeDir: [[0.3, -1], [0.3, -1]], shadow: null,
+    // Knees bent, the outside of the knees against the moving pad, feet down (Fahad, 2026-12-09).
+    hip: u(316, 372), torso: -105, arm: 10, elbow: 50, armFar: 4, elbowFar: 50,
+    feet: ft(u(418, 440), u(412, 442)), kneeDir: [[1, -0.6], [1, -0.6]], shadow: null,
   }))),
   // Barbell: back squat from the front, the bar across the upper back.
   kit("barbell", JF(3.0, (u) => ({
@@ -108,7 +112,7 @@ export const SCENES: Scene[] = [
   // Battle ropes: half squat, waves with one hand up and one down. Picture coords = the old picture's.
   kit("battle-ropes", JS(2.6, (u) => ({
     hip: u(55, 330), torso: -35, arm: 0, hands: [u(193, 355), u(188, 300)], elbowDir: [[0, 1], [0, 1]],
-    feet: ft(u(95, 374), u(85, 374)), shadow: null, head: 12,
+    feet: ft(u(95, 374), u(85, 374)), shadow: null, head: 44,
   }), 0.5), { x: 96, y: 24, w: 550 }),
   // Bench: seated dumbbell press on the end of a flat bench (old picture coords).
   kit("bench", JS(3.0, (u) => ({

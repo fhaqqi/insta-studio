@@ -38,29 +38,6 @@ const PlateEnd: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 15
   </g>
 );
 
-// Front-view bar piece held across the fist: local x across, so a near-vertical forearm gives a level bar.
-const FistBar: React.FC<{ l: number; r: number }> = ({ l, r }) => (
-  <rect x={-l} y={2.6} width={l + r} height={2.8} rx={1.4} fill={K.chrome} />
-);
-
-// Lat pulldown seen from the front: top pulley beam, cable, seat and thigh pads.
-const PulldownFrame: React.FC = () => (
-  <g>
-    <rect x={78} y={-78} width={12} height={228} rx={3} fill={K.navyS} />
-    <rect x={60} y={146} width={48} height={4} rx={1.8} fill={K.navy} />
-    <rect x={30} y={-82} width={108} height={8} rx={3} fill={K.navy} />
-    <circle cx={84} cy={-70} r={6} fill={K.chrome} />
-    <circle cx={84} cy={-70} r={2.2} fill={K.navy} />
-    <rect x={83.4} y={-70} width={1.2} height={124} fill={K.greyL} />
-  </g>
-);
-const PulldownSeat: React.FC = () => (
-  <g>
-    <rect x={56} y={110} width={56} height={9} rx={4} fill={K.pad} />
-    <rect x={56} y={115} width={56} height={4} rx={2} fill={K.padS} />
-  </g>
-);
-
 export const SCENES: Scene[] = [
   // ---- free bench ----
   {
@@ -88,7 +65,7 @@ export const SCENES: Scene[] = [
     draw: (
       <g>
         <EqM name="leg-extension" />
-        {(() => { const j = at(470, 500, 3.6); return <j.On><S p={{ hip: j.u(258, 302), torso: -111, arm: 20, hands: [j.u(305, 345), j.u(297, 345)], feet: [...j.u(500, 456), ...j.u(494, 459)] as any, footRot: [-45, -45], head: 18, shadow: null }} /></j.On>; })()}
+        {(() => { const j = at(470, 500, 3.6); return <j.On><S p={{ hip: j.u(258, 302), torso: -111, arm: 20, hands: [j.u(305, 345), j.u(297, 345)], feet: [...j.u(500, 456), ...j.u(494, 459)] as any, footRot: [-45, -45], head: 0, shadow: null }} /></j.On>; })()}
         {/* the shin pad roller, redrawn on top of the shin (same circles as eq-leg-extension.svg) */}
         <circle cx={485.5} cy={441.2} r={22.2} fill="#7A7D86" />
         <circle cx={485.5} cy={441.2} r={9.7} fill="#8B8E99" />
@@ -109,7 +86,7 @@ export const SCENES: Scene[] = [
     draw: (
       <g>
         <EqM name="lying-leg-curl" />
-        {(() => { const j = at(300, 450, 3); const m = (x: number, y: number) => mx(j.u(x, y)); return <j.On><S flip p={{ hip: m(255, 300), torso: 9, arm: 60, hands: [m(165, 372), m(160, 372)], elbowDir: [[1, 0], [1, 0]], feet: [...m(452, 318), ...m(446, 322)] as any, kneeDir: [[0, 1], [0, 1]], footRot: [90, 90], head: 60, shadow: null }} /></j.On>; })()}
+        {(() => { const j = at(300, 450, 3); const m = (x: number, y: number) => mx(j.u(x, y)); return <j.On><S flip p={{ hip: m(255, 300), torso: 9, arm: 60, hands: [m(165, 372), m(160, 372)], elbowDir: [[1, 0], [1, 0]], feet: [...m(452, 318), ...m(446, 322)] as any, kneeDir: [[0, 1], [0, 1]], footRot: [90, 90], head: 80, shadow: null }} /></j.On>; })()}
       </g>
     ),
   },
@@ -188,9 +165,12 @@ export const SCENES: Scene[] = [
     name: "jeff-lat-pulldown", bg: disc("jeff-lat-pulldown"),
     draw: (
       <g>
-        <PulldownFrame />
-        <PulldownSeat />
-        <F p={{ hip: [84, 104], arms: [40, 40], hands: [[51, 55], [117, 55]], elbowDir: [[-1, 1], [1, 1]], feet: [70, 142, 98, 142], kneeOut: 0.15, head: 0, shadow: [84, 30], handProps: [<FistBar l={34} r={20} />, <FistBar l={20} r={34} />] }} />
+        {/* The machine as the app draws it (side view, as the old picture); Jeff faces the stack, thighs under the pad
+            (Fahad, 2026-12-09: keep the machine's view). */}
+        <EqM name="lat-pulldown" />
+        {(() => { const j = at(330, 480, 2.2); const m = (x: number, y: number) => mx(j.u(x, y)); return <j.On><S flip p={{ hip: m(424, 394), torso: -105, arm: 0, hands: [m(378, 240), m(373, 242)], elbowDir: [[-1, 0.3], [-1, 0.3]], feet: [...m(330, 462), ...m(320, 462)] as any, head: -14, shadow: null }} /></j.On>; })()}
+        <circle cx={381} cy={370} r={17} fill="#7A7D86" />
+        <circle cx={381} cy={370} r={7.5} fill="#8B8E99" />
       </g>
     ),
   },

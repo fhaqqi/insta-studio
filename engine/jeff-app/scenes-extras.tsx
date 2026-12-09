@@ -15,7 +15,7 @@ const FloorLine: React.FC<{ x0: number; x1: number; y?: number }> = ({ x0, x1, y
 const WALK: JeffPose = { hip: [84, 75], torso: -88, arm: -22, armFar: 24, elbow: 12, elbowFar: 14, feet: [100, 142, 68, 137], footRot: [0, 28], shadow: [84, 34] };
 
 // Hip hinge with a kettlebell: long flat back (the dashed line shows it), soft knees, bell under the shoulders.
-const HINGE: JeffPose = { hip: [62, 84], torso: -14, arm: 0, armFar: 0, feet: [80, 142, 76, 142], kneeDir: [[1, 0], [1, 0]], head: -8, shadow: [80, 26] };
+const HINGE: JeffPose = { hip: [62, 84], torso: -14, arm: 0, armFar: 0, feet: [80, 142, 76, 142], kneeDir: [[1, 0], [1, 0]], head: 64, shadow: [80, 26] };
 const backLine = (p: JeffPose) => {
   const t = rad(p.torso), dir: P = [Math.cos(t), Math.sin(t)], nrm: P = [dir[1], -dir[0]];
   const a = add(add(p.hip, nrm, 18), dir, -6), b = add(add(p.hip, nrm, 18), dir, 50);
@@ -34,6 +34,17 @@ const SQUAT: JeffPose = { hip: [60, 101], torso: -52, arm: 88, armFar: 84, feet:
 // Then and now, empty state (900 x 564, no disc): Then = Jeff standing in plain clothes (app neutral 400 and
 // 600, with 500 and 700 for the shaded side), Now = Jeff flexing both biceps in his own colours.
 const PLAIN = { tee: "#b8b9bb", teeS: "#838991", shorts: "#535d6a", shortsS: "#3b4757" };
+// The tee sleeve over the whole flexed upper arm, with the biceps bulge under it (Fahad, 2026-12-09: the shirt
+// covers the biceps).
+const Sleeve: React.FC<{ x0: number; x1: number }> = ({ x0, x1 }) => {
+  const m = (x0 + x1) / 2, lo = Math.min(x0, x1), w = Math.abs(x1 - x0);
+  return (
+    <g fill="#2f9fd6">
+      <rect x={lo} y={27} width={w} height={12.4} rx={6.2} />
+      <ellipse cx={m + (x1 - x0) * 0.12} cy={27.6} rx={7.4} ry={5.6} />
+    </g>
+  );
+};
 const FLEX = { hip: [84, 72] as P, arms: [0, 0] as [number, number], hands: [[52, 14], [116, 14]] as [P, P], elbowDir: [[-1, 0.15], [1, 0.15]] as [P, P] };
 
 export const SCENES: Scene[] = [
@@ -42,7 +53,7 @@ export const SCENES: Scene[] = [
     draw: (
       <g>
         <g transform="translate(-62 0)"><F p={JEFF_FRONT_REST} clothes={PLAIN} /></g>
-        <g transform="translate(62 0)"><F p={FLEX} /><ellipse cx={57.5} cy={29.6} rx={6} ry={4.6} fill="#f4c9a4" /><ellipse cx={110.5} cy={29.6} rx={6} ry={4.6} fill="#dcab84" /></g>
+        <g transform="translate(62 0)"><F p={FLEX} /><Sleeve x0={74} x1={55} /><Sleeve x0={94} x1={113} /></g>
       </g>
     ),
   },

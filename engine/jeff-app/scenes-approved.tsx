@@ -13,7 +13,7 @@ export const SCENES: Scene[] = [
     name: "jeff-shoulder-press", bg: disc("jeff-shoulder-press"),
     draw: <F p={{ hip: [84, 72], arms: [98, 98], elbows: [72, 72], handProps: [<Dumbbell />, <Dumbbell />] }} />,
   },
-  { name: "jeff-push-up", bg: disc("jeff-push-up"), draw: <S p={plank(60)} /> },
+  { name: "jeff-push-up", bg: disc("jeff-push-up"), draw: <S p={{ ...plank(60), head: (plank(60).torso + 90) * 0.9 }} /> },
   {
     name: "jeff-kit-leg-press", bg: disc("jeff-kit-leg-press"),
     draw: (
