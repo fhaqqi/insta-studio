@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="1200 2400 200 160"><defs><clipPath id="clip516_0_1">
+<rect width="200" height="160" fill="white" transform="translate(1200 2400)" />
+</clipPath>
+<clipPath id="clip517_0_1">
+<rect width="200" height="160" fill="white" transform="translate(1200 2400)" />
+</clipPath>
+</defs><g id="Form Cue/Cardio Machine_19" clip-path="url(#clip516_0_1)">
+<g id="Art_247" clip-path="url(#clip517_0_1)">
+<rect width="200" height="160" transform="translate(1200 2400)" fill="white" />
+<g id="Figure_237">
+<rect id="Floor_102" x="1210" y="2550" width="180" height="4" rx="2" fill="#D6D2CB" />
+<ellipse id="Shadow_14" cx="1300" cy="2550" rx="55" ry="3" fill="black" fill-opacity="0.12" />
+<rect id="Base_6" x="1252" y="2544" width="96" height="6" rx="3" fill="#2B374D" />
+<rect id="Frame_2" x="1296.5" y="2504.8" width="7" height="39.2" rx="2" fill="#303E57" />
+<path id="Crank_3" d="M1300 2525.2L1288.95 2539.95" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#616E84" />
+<path id="Crank_4" d="M1300 2525.2L1311.05 2539.95" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#616E84" />
+<circle id="Crank hub_2" cx="1300" cy="2525.2" r="5" fill="#BFC6D0" />
+<rect id="Pedal_3" x="1280.95" y="2537.95" width="16" height="4" rx="2" fill="#2B374D" />
+<rect id="Pedal_4" x="1303.05" y="2537.95" width="16" height="4" rx="2" fill="#2B374D" />
+</g>
+</g>
+</g>
+</svg>

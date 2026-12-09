@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="1600 2240 200 160"><defs><clipPath id="clip489_0_1">
+<rect width="200" height="160" fill="white" transform="translate(1600 2240)" />
+</clipPath>
+<clipPath id="clip488_0_1">
+<rect width="200" height="160" fill="white" transform="translate(1600 2240)" />
+</clipPath>
+</defs><g id="Form Cue/Cardio Machine_5" clip-path="url(#clip488_0_1)">
+<g id="Art_233" clip-path="url(#clip489_0_1)">
+<rect width="200" height="160" transform="translate(1600 2240)" fill="white" />
+<g id="Figure_223">
+<rect id="Floor_95" x="1610" y="2390" width="180" height="4" rx="2" fill="#D6D2CB" />
+<g id="Body_39">
+<ellipse id="Shadow_7" cx="1710" cy="2390" rx="65" ry="3" fill="black" fill-opacity="0.12" />
+<rect id="Base" x="1650" y="2384" width="122" height="6" rx="3" fill="#2B374D" />
+<path id="Rear tube" d="M1718 2364L1674 2385" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#303E57" />
+<path id="Front tube" d="M1750 2358L1760 2385" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#303E57" />
+<circle id="Flywheel housing" cx="1750" cy="2356" r="18" fill="#303E57" />
+<circle id="Flywheel hub" cx="1750" cy="2356" r="5" fill="#BFC6D0" />
+<path id="Handlebar post" d="M1746 2344L1739 2304" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#303E57" />
+<rect id="Console_3" x="1736" y="2287" width="22" height="11" rx="3" fill="#2B374D" />
+<rect id="Screen_3" x="1739" y="2290" width="16" height="4" rx="2" fill="#616E84" />
+<path id="Handlebar" d="M1730 2302L1746 2301" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#3C4D6C" />
+<path id="Seat post_9" d="M1718 2364L1693 2330" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#303E57" />
+<rect id="Seat" x="1683" y="2327" width="26" height="6" rx="3" fill="#7A7D86" />
+<rect id="Seat top" x="1683" y="2327" width="26" height="2.5" rx="1.2" fill="#8B8E99" />
+<path id="Far crank" d="M1718 2364V2353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#616E84" />
+<rect id="Far pedal" x="1711" y="2351" width="14" height="4" rx="2" fill="#2B374D" />
+</g>
+</g>
+</g>
+</g>
+</svg>

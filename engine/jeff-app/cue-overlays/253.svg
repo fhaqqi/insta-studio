@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="1000 0 200 160"><defs><clipPath id="clip6_0_1">
+<rect width="200" height="160" fill="white" transform="translate(1000)" />
+</clipPath>
+</defs><g id="Form Cue/Rowing Machine_2">
+<g id="Art_6" clip-path="url(#clip6_0_1)">
+<rect width="200" height="160" transform="translate(1000)" fill="white" />
+<g id="Figure_4">
+<rect id="Strap" x="1066.99" y="98.1074" width="9" height="26.47" rx="4" transform="rotate(-40 1066.99 98.1074)" fill="#3C4D6C" />
+<path id="Damper slot" d="M1139.33 88.48L1141.74 83.73L1145.22 79.71L1149.56 76.64L1154.51 74.7L1159.79 74L1165.07 74.59L1170.06 76.44L1174.47 79.42L1178.02 83.38" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#6B7482" />
+<circle id="Damper mark" cx="1139.33" cy="88.475" r="1.1" fill="#DDE3EC" />
+<circle id="Damper mark_2" cx="1141.74" cy="83.7328" r="1.1" fill="#DDE3EC" />
+<circle id="Damper mark_3" cx="1145.22" cy="79.7074" r="1.1" fill="#DDE3EC" />
+<circle id="Damper mark_4" cx="1149.56" cy="76.6352" r="1.1" fill="#DDE3EC" />
+<circle id="Damper mark_5" cx="1154.51" cy="74.6957" r="1.1" fill="#DDE3EC" />
+<circle id="Damper mark_6" cx="1159.79" cy="74.0004" r="1.1" fill="#DDE3EC" />
+<circle id="Damper mark_7" cx="1165.07" cy="74.5922" r="1.1" fill="#DDE3EC" />
+<circle id="Damper mark_8" cx="1170.06" cy="76.4359" r="1.1" fill="#DDE3EC" />
+<circle id="Damper mark_9" cx="1174.47" cy="79.4242" r="1.1" fill="#DDE3EC" />
+<circle id="Damper mark_10" cx="1178.02" cy="83.3813" r="1.1" fill="#DDE3EC" />
+<circle id="Lever shade" cx="1150.36" cy="77.4355" r="5.5" fill="#6B7482" />
+<circle id="Lever" cx="1149.56" cy="76.6348" r="5.5" fill="#DDE3EC" />
+<path id="Strap here shaft" d="M1105.45 73.7695L1096.13 84.8695" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#159447" />
+<path id="Strap here head" d="M1092.59 89.0902L1093.9 79.7402L1101.56 86.1702L1092.59 89.0902Z" fill="#159447" stroke-width="1.5" stroke-linejoin="round" stroke="#159447" />
+<path id="Damper 3 to 5" d="M1137.82 71.5591L1140.94 69.0591L1144.34 66.9491L1147.97 65.2691L1151.77 64.0391" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#159447" />
+<circle id="Badge" cx="1178" cy="22" r="14" fill="#159447" />
+<path id="Tick" d="M1171 22.5L1176 27.5L1185 17" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke="white" />
+</g>
+</g>
+</g>
+</svg>

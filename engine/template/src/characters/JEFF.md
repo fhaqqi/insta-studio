@@ -121,6 +121,19 @@ A scene may set `bg: null` (no disc), `box` (a canvas other than 600 x 600), `ou
 `dest`, and `extra` (more PNG sizes). Never redraw Jeff in a scene; if a pose needs a new
 joint control, add it to `JeffPose` or `JeffFrontPose` as an optional field.
 
+**Form cue pictures.** The 128 `ios/assets/cues/cue-*.png` (400 x 320, good and fault pairs) also
+show this Jeff. `cues-squat`, `cues-a` to `cues-d` and `cues-x.tsx` hold one Jeff per cue;
+`cue-render.tsx` draws the old Figma art from `cue-overlays/` (`index.json` maps each cue to its
+under and over cell: floor, machine, arrows, badge, label), then Jeff between them.
+
+```
+node cues.mjs --assets "<app repo>/ios/assets" --out out --scenes cues-a.tsx [--only cue-bridge-glutes-lift-good] [--install]
+```
+
+It also writes `<name>.cmp.png` (old | new | old over new) and `<name>.jeff.svg` (Jeff alone, in
+the 200 x 160 Figma frame, for the Form Cue masters). The top views, hand close-ups and the pace
+gauge have no rig Jeff and keep the old art.
+
 ## Scale and placement
 
 - On a 1080 x 1920 reel, use scale **4.4** (about 710 px tall when upright), with the floor at y 1450.
@@ -135,6 +148,7 @@ joint control, add it to `JeffPose` or `JeffFrontPose` as an optional field.
 ## Pose changelog
 
 - 2026-12-09: front view `JeffFront`; optional `armFar`, `elbow`, `elbowFar`, `hands` (arm IK), `elbowDir`, `kneeDir`, `footRot`, `head`, `shadow`, `handProps` in `JeffPose`; square shorts hems and the tee cut at the thigh (Fahad); `engine/jeff-app` renders the app pictures. `clothes` on `JeffFront`. Reels that set none of the new fields look the same except the hems.
+  Later the same day: `round` (back curve, |round| 6 at most), `shrug`, `neck` (head and neck turn in degrees, for bridges), `torsoLen` (one picture only, the preacher curl), `propOver` (near hand prop drawn over the hand).
 
 - 2026-11-29: optional `eyes` prop on `<Jeff>` (0 = closed, asleep; 1 = open). Default still blinks. First used in `reels/sleep-gains`.
 - 2026-11-26: `feet` override in `JeffPose` (ankle positions, used by walk and sit), plus `jeffWalk` and `jeffSit`. First used in `reels/after-dinner-walk`. The look is unchanged.

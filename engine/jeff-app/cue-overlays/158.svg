@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="2800 1440 200 160"><defs><clipPath id="clip335_0_1">
+<rect width="200" height="160" fill="white" transform="translate(2800 1440)" />
+</clipPath>
+<clipPath id="clip334_0_1">
+<rect width="200" height="160" fill="white" transform="translate(2800 1440)" />
+</clipPath>
+</defs><g id="Form Cue/Rowing Machine_7" clip-path="url(#clip334_0_1)">
+<g id="Art_159" clip-path="url(#clip335_0_1)">
+<rect width="200" height="160" transform="translate(2800 1440)" fill="white" />
+<g id="Figure_149">
+<rect id="Floor_62" x="2810" y="1590" width="180" height="4" rx="2" fill="#D6D2CB" />
+<g id="Rowing Machine (unlinked, fitted)_4">
+<ellipse id="Shadow_4" cx="2911.15" cy="1587.72" rx="87.745" ry="3.815" fill="black" fill-opacity="0.12" />
+<rect id="Front Leg_4" x="2953.11" y="1583.9" width="39.676" height="6.104" rx="3.052" fill="#2B374D" />
+<rect id="Rear Leg_4" x="2826.45" y="1583.9" width="19.838" height="6.104" rx="3.052" fill="#2B374D" />
+<rect id="Rear Leg Post_4" x="2834.08" y="1568.64" width="6.104" height="16.786" rx="2.289" fill="#303E57" />
+<rect id="Rail_4" width="134.297" height="6.104" rx="3.052" transform="matrix(-0.999929 -0.0119039 -0.0119039 0.999929 2966.88 1567.15)" fill="#303E57" />
+<rect id="Rail Top_4" width="128.193" height="2.289" rx="1.1445" transform="matrix(-0.999929 -0.0119039 -0.0119039 0.999929 2963.78 1570.93)" fill="#616E84" />
+<rect id="Monitor Arm_4" width="32.0884" height="4.578" rx="2.289" transform="matrix(-0.33282 -0.94299 -0.94299 0.33282 2975.87 1548.67)" fill="#303E57" />
+<rect id="Monitor_4" x="2960.74" y="1505.31" width="7.63" height="19.838" rx="1.9075" fill="#2B374D" />
+<rect id="Monitor Screen_4" x="2961.5" y="1506.84" width="4.578" height="16.786" rx="1.1445" fill="#616E84" />
+<circle id="Flywheel Housing_4" cx="2976" cy="1559.48" r="19.075" fill="#303E57" />
+<circle id="Fan Cage_4" cx="2976" cy="1559.48" r="14.497" fill="#2B374D" />
+<circle id="Fan Cage Light_4" cx="2976" cy="1559.48" r="11.445" fill="#3C4D6C" />
+<circle id="Flywheel Hub_4" cx="2976" cy="1559.48" r="3.815" fill="#BFC6D0" />
+<circle id="Flywheel Hub Cap_4" cx="2976" cy="1559.48" r="1.526" fill="#2B374D" />
+<rect id="Housing Base_4" x="2960.74" y="1573.22" width="27.468" height="10.682" rx="3.052" fill="#303E57" />
+<path id="Chain_4" d="M2976 1559.48L2955.52 1539.58" stroke-width="1.526" stroke-linecap="round" stroke="#2B374D" />
+<rect id="Foot Stretcher_4" x="2926.76" y="1569.1" width="29.9409" height="6.104" rx="2.289" transform="rotate(-50.1944 2926.76 1569.1)" fill="#3C4D6C" />
+<rect id="Foot Stretcher Top_4" x="2928.71" y="1566.75" width="23.8369" height="2.289" rx="1.1445" transform="rotate(-50.1944 2928.71 1566.75)" fill="#616E84" />
+<rect id="Heel Cup_4" x="2930.42" y="1565.53" width="10.0801" height="4.578" rx="2.289" transform="rotate(33.6901 2930.42 1565.53)" fill="#303E57" />
+<rect id="Handle Hook_4" x="2952.47" y="1538.05" width="6.104" height="3.052" rx="1.526" fill="#303E57" />
+<rect id="Handle_4" x="2949.42" y="1531.95" width="9.156" height="6.104" rx="3.052" fill="#2B374D" />
+<rect id="Handle Light_4" x="2950.95" y="1533.47" width="6.104" height="1.526" rx="0.763" fill="#3C4D6C" />
+<circle id="Seat Roller A_4" cx="2919.63" cy="1565.11" r="2.289" fill="#BFC6D0" />
+<circle id="Seat Roller B_4" cx="2905.9" cy="1565.11" r="2.289" fill="#BFC6D0" />
+<rect id="Seat Base_4" x="2901.32" y="1560.54" width="21.364" height="3.052" rx="1.526" fill="#303E57" />
+<rect id="Seat Pad_4" x="2899.79" y="1559.01" width="24.416" height="6.104" rx="3.052" fill="#7A7D86" />
+<rect id="Seat Pad Top_4" x="2899.03" y="1559.01" width="25.942" height="3.052" rx="1.526" fill="#8B8E99" />
+<circle id="Bolt_4" cx="2837.13" cy="1576.27" r="1.1445" fill="#C5C9D5" />
+</g>
+</g>
+</g>
+</g>
+</svg>

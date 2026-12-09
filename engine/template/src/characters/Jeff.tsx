@@ -24,7 +24,12 @@ export type JeffPose = {
   footRot?: [number, number]; // sneaker turn in degrees (near, far): -90 = toes up, 90 = toes down
   head?: number; // head turn override in degrees. Default 0.75 x (torso + 90)
   shadow?: [number, number] | null; // floor shadow centre x and half width. Default (88, 30). null = none
+  propOver?: boolean; // draw the near hand prop over the hand (hand hidden behind it). Default false
   handProps?: [React.ReactNode, React.ReactNode]; // drawn at each wrist (near, far), local +y along the forearm (like FormBell)
+  round?: number; // back curve, figure units at mid-spine: + = rounded back (bulges toward the back), - = arched. Default 0
+  shrug?: number; // shoulders lifted toward the ears, figure units (about 0..6). Default 0
+  torsoLen?: number; // hip-to-shoulder length, figure units. Default 45 (longer only where one picture needs it)
+  neck?: number; // neck bend from the spine line, degrees (same turn sense as torso): lets the head lie flat while the torso slopes (bridge). Default 0
 };
 
 
@@ -148,14 +153,17 @@ export const JeffV2: React.FC<{ p: JeffPose; f: number; effort?: number; hingeOn
   const t = rad(p.torso);
   const dir: P = [Math.cos(t), Math.sin(t)];
   const nrm: P = [dir[1], -dir[0]]; // toward Jeff's back
-  const S: P = add(H, dir, L_TORSO); // shoulder joint, straight above the hip joint along the spine
-  const neckTop: P = add(S, dir, 15);
-  const headC: P = add(add(neckTop, dir, 8), nrm, 1);
-  const headRot = p.head ?? 0.75 * (p.torso + 90);
+  const S: P = add(H, dir, p.torsoLen ?? L_TORSO); // shoulder joint, straight above the hip joint along the spine
+  const shr = p.shrug ?? 0, rnd = p.round ?? 0;
+  const nk = rad(p.neck ?? 0);
+  const ndir: P = [Math.cos(t + nk), Math.sin(t + nk)], nnrm: P = [ndir[1], -ndir[0]]; // neck line (= spine unless neck bends)
+  const neckTop: P = add(S, ndir, 15 - shr * 0.6);
+  const headC: P = add(add(neckTop, ndir, 8), nnrm, 1);
+  const headRot = p.head ?? 0.75 * (p.torso + 90) + (p.neck ?? 0);
   const HF: P = H;
   const AN: P = p.feet ? [p.feet[0], p.feet[1]] : ANKLE, AF: P = p.feet ? [p.feet[2], p.feet[3]] : ANKLE_FAR;
   const K = knee(H, AN, p.kneeDir?.[0]), KF = knee(HF, AF, p.kneeDir?.[1]);
-  const SH: P = add(S, dir, -6); // shoulder pivot sits below the collar so the neck shows
+  const SH: P = add(S, dir, -6 + shr); // shoulder pivot sits below the collar so the neck shows
   const eD = p.elbowDir ?? [[-1, 0.4], [-1, 0.4]];
   const aN = armChain(SH, p.arm, p.elbow ?? 0, p.hands?.[0], eD[0]);
   const aF = armChain(add(SH, nrm, 3), p.armFar ?? p.arm - 6, p.elbowFar ?? p.elbow ?? 0, p.hands?.[1], eD[1]);
@@ -169,8 +177,10 @@ export const JeffV2: React.FC<{ p: JeffPose; f: number; effort?: number; hingeOn
     const Bb = add(add(bot, nrm, hipW + 0.6), dir, 3), Bf = add(add(bot, nrm, -hipW + 0.4), dir, 3);
     const cBb = add(bot, nrm, hipW + 0.6), cBf = add(bot, nrm, -hipW + 0.4);
     const Tb = add(add(S, dir, -5), nrm, chestW), Tf = add(add(S, dir, -5), nrm, -chestW + 1.5);
-    const collarB = add(add(S, dir, 2), nrm, 4), collarF = add(add(S, dir, 2), nrm, -4);
-    const shB = add(add(S, dir, 1), nrm, chestW - 1.5), shF = add(add(S, dir, 1), nrm, -chestW + 3);
+    const collarB = add(add(S, dir, 2 + shr * 0.4), nrm, 4), collarF = add(add(S, dir, 2 + shr * 0.4), nrm, -4);
+    const shB = add(add(S, dir, 1 + shr * 0.8), nrm, chestW - 1.5), shF = add(add(S, dir, 1 + shr * 0.8), nrm, -chestW + 3);
+    // round: both long edges bow toward the back (+) or the belly (-); a quadratic's control at twice the offset.
+    const bow = (a: P, b: P) => (rnd ? `Q ${pt(add(lerpP(a, b, 0.5), nrm, 2 * rnd))} ${pt(b)}` : `L ${pt(b)}`);
     const mid = add(bot, dir, -0.8);
     // Squat, hinge, sitting: the near thigh comes up in front of the belly. The tee then ends where the
     // thigh's top edge meets the tee's front edge and runs straight back to the seat, so the shorts show
@@ -185,10 +195,10 @@ export const JeffV2: React.FC<{ p: JeffPose; f: number; effort?: number; hingeOn
       const tt = (rx * -td[1] + td[0] * ry) / det; // distance up the front edge from Bf
       if (tt > -2 && tt < 24) {
         const X = add(Bf, fe, Math.max(tt, 0));
-        return `M ${pt(Bb)} L ${pt(Tb)} Q ${pt(shB)} ${pt(collarB)} Q ${pt(add(S, dir, 0.5))} ${pt(collarF)} Q ${pt(shF)} ${pt(Tf)} L ${pt(X)} L ${pt(lerpP(cBb, mid, 0.5))} Q ${pt(cBb)} ${pt(Bb)} Z`;
+        return `M ${pt(Bb)} ${bow(Bb, Tb)} Q ${pt(shB)} ${pt(collarB)} Q ${pt(add(S, dir, 0.5 + shr * 0.4))} ${pt(collarF)} Q ${pt(shF)} ${pt(Tf)} ${bow(Tf, X)} L ${pt(lerpP(cBb, mid, 0.5))} Q ${pt(cBb)} ${pt(Bb)} Z`;
       }
     }
-    return `M ${pt(Bb)} L ${pt(Tb)} Q ${pt(shB)} ${pt(collarB)} Q ${pt(add(S, dir, 0.5))} ${pt(collarF)} Q ${pt(shF)} ${pt(Tf)} L ${pt(Bf)} Q ${pt(cBf)} ${pt(lerpP(cBf, mid, 0.5))} Q ${pt(mid)} ${pt(lerpP(mid, cBb, 0.5))} Q ${pt(cBb)} ${pt(Bb)} Z`;
+    return `M ${pt(Bb)} ${bow(Bb, Tb)} Q ${pt(shB)} ${pt(collarB)} Q ${pt(add(S, dir, 0.5 + shr * 0.4))} ${pt(collarF)} Q ${pt(shF)} ${pt(Tf)} ${bow(Tf, Bf)} Q ${pt(cBf)} ${pt(lerpP(cBf, mid, 0.5))} Q ${pt(mid)} ${pt(lerpP(mid, cBb, 0.5))} Q ${pt(cBb)} ${pt(Bb)} Z`;
   })();
   const bellR = p.bellR ?? 10;
   const eyes = eyesOverride ?? blink(f, 19); // eyes: 0 = closed (asleep), 1 = open; default blinks
@@ -223,8 +233,9 @@ export const JeffV2: React.FC<{ p: JeffPose; f: number; effort?: number; hingeOn
       {bellR > 0 && (
         <g transform={`translate(${aN[2][0]} ${aN[2][1]}) rotate(${-angDown(fN)})`}><FormBell r={bellR} /></g>
       )}
-      {p.handProps?.[0] && <g transform={`translate(${aN[2][0]} ${aN[2][1]}) rotate(${-angDown(fN)})`}>{p.handProps[0]}</g>}
+      {p.handProps?.[0] && !p.propOver && <g transform={`translate(${aN[2][0]} ${aN[2][1]}) rotate(${-angDown(fN)})`}>{p.handProps[0]}</g>}
       {handAt(aN, fN, C.skin)}
+      {p.handProps?.[0] && p.propOver && <g transform={`translate(${aN[2][0]} ${aN[2][1]}) rotate(${-angDown(fN)})`}>{p.handProps[0]}</g>}
     </g>
   );
 };
@@ -248,6 +259,7 @@ export type JeffFrontPose = {
   shadow?: [number, number] | null; // floor shadow centre x and half width. Default (84, 30)
   handProps?: [React.ReactNode, React.ReactNode]; // at each wrist (a, b), local +y along the forearm
   footUp?: [number, number]; // raise one shoe's toe to the viewer (march): 0..1. Default 0
+  shrug?: number; // shoulders lifted toward the ears, figure units (about 0..6). Default 0
 };
 
 const FrontHead: React.FC<{ effort: number; eyes: number }> = ({ effort, eyes }) => {
@@ -297,7 +309,8 @@ export const JeffFront: React.FC<{ p: JeffFrontPose; f?: number; effort?: number
   const up: P = [Math.sin(lean), -Math.cos(lean)]; // along the spine
   const side: P = [Math.cos(lean), Math.sin(lean)]; // toward the viewer's right
   const S = add(H, up, L_TORSO);
-  const neckTop = add(S, up, 15);
+  const shr = p.shrug ?? 0;
+  const neckTop = add(S, up, 15 - shr * 0.6);
   const headC = add(neckTop, up, 8);
   const hipA = add(H, side, -6.5), hipB = add(H, side, 6.5);
   const ft = p.feet ?? [75, 142, 93, 142];
@@ -310,7 +323,7 @@ export const JeffFront: React.FC<{ p: JeffFrontPose; f?: number; effort?: number
     return lerpP(mid, k, ko);
   };
   const KA = kneeF(hipA, AA, -1), KB = kneeF(hipB, AB, 1);
-  const shA = add(add(S, up, -6), side, -12), shB = add(add(S, up, -6), side, 12);
+  const shA = add(add(S, up, -6 + shr), side, -12), shB = add(add(S, up, -6 + shr), side, 12);
   const ed = p.elbowDir ?? [[-1, 0.6], [1, 0.6]];
   const el = p.elbows ?? [0, 0];
   // Front arm angles: mirror the side for limb a, then reuse the side-view chain.
@@ -335,14 +348,15 @@ export const JeffFront: React.FC<{ p: JeffFrontPose; f?: number; effort?: number
     const bot = add(H, up, -1.5);
     const at = (base: P, u: number, s: number) => add(add(base, up, u), side, s);
     const Ba = at(bot, 3, -13.4), Bb = at(bot, 3, 13.4), cBa = at(bot, 0, -13.4), cBb = at(bot, 0, 13.4), mid = at(bot, -0.8, 0);
-    const Ta = at(S, -5, -14.2), Tb = at(S, -5, 14.2), sA = at(S, 1, -13), sB = at(S, 1, 13);
-    const cA = at(S, 2, -4.8), cB = at(S, 2, 4.8), dip = at(S, -0.6, 0);
+    const Ta = at(S, -5 + shr * 0.5, -14.2), Tb = at(S, -5 + shr * 0.5, 14.2), sA = at(S, 1 + shr * 0.8, -13), sB = at(S, 1 + shr * 0.8, 13);
+    const cA = at(S, 2 + shr * 0.4, -4.8), cB = at(S, 2 + shr * 0.4, 4.8), dip = at(S, -0.6 + shr * 0.4, 0);
     return `M ${pt(Ba)} L ${pt(Ta)} Q ${pt(sA)} ${pt(cA)} Q ${pt(dip)} ${pt(cB)} Q ${pt(sB)} ${pt(Tb)} L ${pt(Bb)} Q ${pt(cBb)} ${pt(lerpP(cBb, mid, 0.5))} Q ${pt(mid)} ${pt(lerpP(mid, cBa, 0.5))} Q ${pt(cBa)} ${pt(Ba)} Z`;
   })();
   const shadeStrip = (() => { // the tee's shaded side (Jeff's left, viewer right), like the side view's far tone
     const bot = add(H, up, -1.5);
     const at = (base: P, u: number, s: number) => add(add(base, up, u), side, s);
-    return `M ${pt(at(bot, 3, 9))} L ${pt(at(S, -5, 9.6))} Q ${pt(at(S, 0.4, 10.4))} ${pt(at(S, 1.4, 8.4))} L ${pt(at(S, 1.4, 12.4))} Q ${pt(at(S, 1, 13))} ${pt(at(S, -5, 14.2))} L ${pt(at(bot, 3, 13.4))} Q ${pt(at(bot, 0, 13.4))} ${pt(at(bot, -0.4, 10))} Z`;
+    const u = shr * 0.7;
+    return `M ${pt(at(bot, 3, 9))} L ${pt(at(S, -5 + u, 9.6))} Q ${pt(at(S, 0.4 + u, 10.4))} ${pt(at(S, 1.4 + u, 8.4))} L ${pt(at(S, 1.4 + u, 12.4))} Q ${pt(at(S, 1 + u, 13))} ${pt(at(S, -5 + u, 14.2))} L ${pt(at(bot, 3, 13.4))} Q ${pt(at(bot, 0, 13.4))} ${pt(at(bot, -0.4, 10))} Z`;
   })();
   const frontLeg = (h: P, k: P) => slab(h, lerpP(h, k, 0.5), 9.8, 9.4);
   const pelvis = (() => {

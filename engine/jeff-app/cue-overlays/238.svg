@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="2800 2240 200 160"><defs><clipPath id="clip501_0_1">
+<rect width="200" height="160" fill="white" transform="translate(2800 2240)" />
+</clipPath>
+<clipPath id="clip500_0_1">
+<rect width="200" height="160" fill="white" transform="translate(2800 2240)" />
+</clipPath>
+</defs><g id="Form Cue/Cardio Machine_11" clip-path="url(#clip500_0_1)">
+<g id="Art_239" clip-path="url(#clip501_0_1)">
+<rect width="200" height="160" transform="translate(2800 2240)" fill="white" />
+<g id="Figure_229">
+<rect id="Floor_98" x="2810" y="2390" width="180" height="4" rx="2" fill="#D6D2CB" />
+<g id="Body_42">
+<ellipse id="Shadow_10" cx="2900" cy="2390" rx="84" ry="3" fill="black" fill-opacity="0.12" />
+<rect id="Rear foot_4" x="2830" y="2384" width="10" height="6" rx="2" fill="#2B374D" />
+<rect id="Front foot_4" x="2956" y="2384" width="10" height="6" rx="2" fill="#2B374D" />
+<path id="Upright_11" d="M2970 2380L2979 2312" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#303E57" />
+<rect id="Deck_4" x="2820" y="2378" width="158" height="8" rx="4" fill="#303E57" />
+<rect id="Belt_4" x="2822" y="2375" width="154" height="4" rx="2" fill="#2B374D" />
+<circle id="Roller_9" cx="2826" cy="2380" r="3.5" fill="#BFC6D0" />
+<circle id="Roller_10" cx="2972" cy="2380" r="3.5" fill="#BFC6D0" />
+<rect id="Console_6" x="2962" y="2300" width="28" height="13" rx="4" fill="#2B374D" />
+<rect id="Screen_6" x="2966" y="2303" width="20" height="5" rx="2" fill="#616E84" />
+<path id="Handrail_4" d="M2976 2324H2918" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#3C4D6C" />
+</g>
+</g>
+</g>
+</g>
+</svg>

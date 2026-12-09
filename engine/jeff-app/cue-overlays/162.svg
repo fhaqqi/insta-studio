@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="400 1600 200 160"><defs><clipPath id="clip345_0_1">
+<rect width="200" height="160" fill="white" transform="translate(400 1600)" />
+</clipPath>
+<clipPath id="clip344_0_1">
+<rect width="200" height="160" fill="white" transform="translate(400 1600)" />
+</clipPath>
+<clipPath id="clip346_0_1">
+<rect width="200" height="160" fill="white" transform="translate(400 1600)" />
+</clipPath>
+</defs><g id="Form Cue/Pelvis_3" clip-path="url(#clip344_0_1)">
+<g id="Art_163" clip-path="url(#clip345_0_1)">
+<rect width="200" height="160" transform="translate(400 1600)" fill="white" />
+<g id="Figure_153">
+<g id="Approved figure_19" clip-path="url(#clip346_0_1)">
+<path id="Vector_54" d="M588 1750H412C410.895 1750 410 1750.9 410 1752C410 1753.1 410.895 1754 412 1754H588C589.105 1754 590 1753.1 590 1752C590 1750.9 589.105 1750 588 1750Z" fill="#D6D2CB" />
+</g>
+</g>
+</g>
+</g>
+</svg>

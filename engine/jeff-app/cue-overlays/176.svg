@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="0 1760 200 160"><defs><clipPath id="clip374_0_1">
+<rect width="200" height="160" fill="white" transform="translate(0 1760)" />
+</clipPath>
+<clipPath id="clip375_0_1">
+<rect width="200" height="160" fill="white" transform="translate(0 1760)" />
+</clipPath>
+</defs><g id="Form Cue/Grip and Setup" clip-path="url(#clip374_0_1)">
+<g id="Art_177" clip-path="url(#clip375_0_1)">
+<rect width="200" height="160" transform="translate(0 1760)" fill="white" />
+<g id="Figure_167">
+<rect id="Floor_69" x="10" y="1910" width="180" height="4" rx="2" fill="#D6D2CB" />
+<rect id="Upright_2" x="26" y="1790" width="6" height="120" rx="3" fill="#8A93A3" />
+<rect id="Foot_5" x="18" y="1906" width="22" height="4" rx="2" fill="#6B7482" />
+<rect id="Seat post" x="77" y="1884" width="6" height="26" rx="2" fill="#8A93A3" />
+<rect id="Foot_6" x="66" y="1906" width="28" height="4" rx="2" fill="#6B7482" />
+<rect id="Seat frame" x="32" y="1892" width="46" height="5" rx="2.5" fill="#8A93A3" />
+<rect id="Seat pad" x="64" y="1878" width="34" height="7" rx="3.5" fill="#3C4D6C" />
+</g>
+</g>
+</g>
+</svg>

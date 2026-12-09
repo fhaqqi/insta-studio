@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="0 480 200 160"><defs><clipPath id="clip107_0_1">
+<rect width="200" height="160" fill="white" transform="translate(0 480)" />
+</clipPath>
+<clipPath id="clip105_0_1">
+<rect width="200" height="160" fill="white" transform="translate(0 480)" />
+</clipPath>
+<clipPath id="clip106_0_1">
+<rect width="200" height="160" fill="white" transform="translate(0 480)" />
+</clipPath>
+</defs><g id="Form Cue/Horizontal Push" clip-path="url(#clip105_0_1)">
+<g id="Art_49" clip-path="url(#clip106_0_1)">
+<rect width="200" height="160" transform="translate(0 480)" fill="white" />
+<g id="Figure_49">
+<g id="Approved figure_9" clip-path="url(#clip107_0_1)">
+<path id="Vector_25" d="M188 630H12C10.8954 630 10 630.895 10 632C10 633.105 10.8954 634 12 634H188C189.105 634 190 633.105 190 632C190 630.895 189.105 630 188 630Z" fill="#D6D2CB" />
+</g>
+</g>
+</g>
+</g>
+</svg>

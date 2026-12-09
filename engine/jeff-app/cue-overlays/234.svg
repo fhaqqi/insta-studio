@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="2000 2240 200 160"><defs><clipPath id="clip493_0_1">
+<rect width="200" height="160" fill="white" transform="translate(2000 2240)" />
+</clipPath>
+<clipPath id="clip492_0_1">
+<rect width="200" height="160" fill="white" transform="translate(2000 2240)" />
+</clipPath>
+</defs><g id="Form Cue/Cardio Machine_7" clip-path="url(#clip492_0_1)">
+<g id="Art_235" clip-path="url(#clip493_0_1)">
+<rect width="200" height="160" transform="translate(2000 2240)" fill="white" />
+<g id="Figure_225">
+<rect id="Floor_96" x="2010" y="2390" width="180" height="4" rx="2" fill="#D6D2CB" />
+<g id="Body_40">
+<ellipse id="Shadow_8" cx="2110" cy="2390" rx="65" ry="3" fill="black" fill-opacity="0.12" />
+<rect id="Base_2" x="2050" y="2384" width="122" height="6" rx="3" fill="#2B374D" />
+<path id="Rear tube_2" d="M2118 2364L2074 2385" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#303E57" />
+<path id="Front tube_2" d="M2150 2358L2160 2385" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#303E57" />
+<circle id="Flywheel housing_2" cx="2150" cy="2356" r="18" fill="#303E57" />
+<circle id="Flywheel hub_2" cx="2150" cy="2356" r="5" fill="#BFC6D0" />
+<path id="Handlebar post_2" d="M2146 2344L2139 2304" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#303E57" />
+<rect id="Console_4" x="2136" y="2287" width="22" height="11" rx="3" fill="#2B374D" />
+<rect id="Screen_4" x="2139" y="2290" width="16" height="4" rx="2" fill="#616E84" />
+<path id="Handlebar_2" d="M2130 2302L2146 2301" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#3C4D6C" />
+<path id="Seat post_10" d="M2118 2364L2090 2349" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#303E57" />
+<rect id="Seat_2" x="2080" y="2346" width="26" height="6" rx="3" fill="#7A7D86" />
+<rect id="Seat top_2" x="2080" y="2346" width="26" height="2.5" rx="1.2" fill="#8B8E99" />
+<path id="Far crank_2" d="M2118 2364V2353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#616E84" />
+<rect id="Far pedal_2" x="2111" y="2351" width="14" height="4" rx="2" fill="#2B374D" />
+</g>
+</g>
+</g>
+</g>
+</svg>
