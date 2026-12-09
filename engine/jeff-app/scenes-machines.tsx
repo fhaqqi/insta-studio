@@ -56,7 +56,7 @@ export const SCENES: Scene[] = [
     draw: (
       <g>
         <EqM name="chest-press" />
-        {(() => { const j = at(440, 452, 3.4); return <j.On><S p={{ hip: j.u(300, 298), torso: -97, arm: 80, hands: [j.u(432, 205), j.u(426, 207)], elbowDir: [[0, 1], [0, 1]], feet: [...j.u(440, 425), ...j.u(425, 425)] as any, head: -4, shadow: null }} /></j.On>; })()}
+        {(() => { const j = at(440, 452, 2.75); return <j.On><S p={{ hip: j.u(300, 330), torso: -95, arm: 80, hands: [j.u(430, 202), j.u(424, 204)], elbowDir: [[0, 1], [0, 1]], feet: [...j.u(422, 425), ...j.u(410, 425)] as any, head: -4, shadow: null }} /></j.On>; })()}
       </g>
     ),
   },
@@ -65,10 +65,13 @@ export const SCENES: Scene[] = [
     draw: (
       <g>
         <EqM name="leg-extension" />
-        {(() => { const j = at(470, 500, 3.6); return <j.On><S p={{ hip: j.u(258, 302), torso: -111, arm: 20, hands: [j.u(305, 345), j.u(297, 345)], feet: [...j.u(500, 456), ...j.u(494, 459)] as any, footRot: [-45, -45], head: 0, shadow: null }} /></j.On>; })()}
+        {/* the same pose as jeff-kit-leg-extension (Fahad, 2026-12-09) */}
+        {(() => { const j = at(460, 485, 3.2); return <j.On><S p={{ hip: j.u(282, 322), torso: -117, arm: 0, hands: [j.u(292, 356), j.u(288, 356)], elbowDir: [[-1, 0.2], [-1, 0.2]], feet: [...j.u(460, 458), ...j.u(454, 460)] as any, footRot: [-40, -40], head: 0, shadow: null }} /></j.On>; })()}
+        <circle cx={355} cy={293} r={21} fill="#7A7D86" />
+        <circle cx={355} cy={293} r={21 * 0.44} fill="#8B8E99" />
         {/* the shin pad roller, redrawn on top of the shin (same circles as eq-leg-extension.svg) */}
-        <circle cx={485.5} cy={441.2} r={22.2} fill="#7A7D86" />
-        <circle cx={485.5} cy={441.2} r={9.7} fill="#8B8E99" />
+        <circle cx={485} cy={440} r={22} fill="#7A7D86" />
+        <circle cx={485} cy={440} r={22 * 0.44} fill="#8B8E99" />
       </g>
     ),
   },

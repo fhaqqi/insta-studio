@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="800 1600 200 160"><defs><clipPath id="clip350_0_1">
+<rect width="200" height="160" fill="white" transform="translate(800 1600)" />
+</clipPath>
+<clipPath id="clip351_0_1">
+<rect width="200" height="160" fill="white" transform="translate(800 1600)" />
+</clipPath>
+</defs><g id="Form Cue/Pelvis_5" clip-path="url(#clip350_0_1)">
+<g id="Art_165" clip-path="url(#clip351_0_1)">
+<rect width="200" height="160" transform="translate(800 1600)" fill="white" />
+<g id="Figure_155">
+<rect id="Floor_63" x="810" y="1750" width="180" height="4" rx="2" fill="#D6D2CB" />
+</g>
+</g>
+</g>
+</svg>

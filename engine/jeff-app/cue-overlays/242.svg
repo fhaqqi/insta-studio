@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="400 2400 200 160"><defs><clipPath id="clip509_0_1">
+<rect width="200" height="160" fill="white" transform="translate(400 2400)" />
+</clipPath>
+<clipPath id="clip508_0_1">
+<rect width="200" height="160" fill="white" transform="translate(400 2400)" />
+</clipPath>
+</defs><g id="Form Cue/Cardio Machine_15" clip-path="url(#clip508_0_1)">
+<g id="Art_243" clip-path="url(#clip509_0_1)">
+<rect width="200" height="160" transform="translate(400 2400)" fill="white" />
+<g id="Figure_233">
+<rect id="Floor_100" x="410" y="2550" width="180" height="4" rx="2" fill="#D6D2CB" />
+<g id="Body_44">
+<ellipse id="Shadow_12" cx="500" cy="2550" rx="85" ry="3" fill="black" fill-opacity="0.12" />
+<rect id="Base_4" x="416" y="2542" width="170" height="8" rx="3" fill="#2B374D" />
+<rect id="Step_4" x="426" y="2532" width="60" height="10" rx="2" fill="#303E57" />
+<rect id="Step top_4" x="426" y="2532" width="60" height="3" rx="1.5" fill="#616E84" />
+<rect id="Step_5" x="486" y="2514" width="60" height="28" rx="2" fill="#303E57" />
+<rect id="Step top_5" x="486" y="2514" width="60" height="3" rx="1.5" fill="#616E84" />
+<rect id="Step_6" x="546" y="2496" width="40" height="46" rx="2" fill="#303E57" />
+<rect id="Step top_6" x="546" y="2496" width="40" height="3" rx="1.5" fill="#616E84" />
+<path id="Rail post_2" d="M572 2496L570 2446" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#303E57" />
+<path id="Handrail_6" d="M442 2472L570 2446" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#3C4D6C" />
+</g>
+</g>
+</g>
+</g>
+</svg>

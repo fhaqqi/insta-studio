@@ -24,10 +24,11 @@ if (pass === "1") {
   for (const s of scenes) {
     const [bx, by, bw, bh] = boxes[s.name];
     const f = s.fit ?? {};
-    const k = f.scale ?? Math.min((f.max ?? 500) / Math.max(bw, bh), (f.diag ?? 600) / Math.hypot(bw, bh));
+    const dbg = !!process.env.JEFF_DBG; // 600 px drawing frame, no fit (line up points on the art)
+    const k = dbg ? 1 : f.scale ?? Math.min((f.max ?? 500) / Math.max(bw, bh), (f.diag ?? 600) / Math.hypot(bw, bh));
     const [bW, bH] = s.box ?? [W, W];
     const cx = f.cx ?? bW / 2, cy = f.cy ?? bH / 2;
-    const tx = cx - (bx + bw / 2) * k, ty = cy - (by + bh / 2) * k;
+    const tx = dbg ? 0 : cx - (bx + bw / 2) * k, ty = dbg ? 0 : cy - (by + bh / 2) * k;
     const body = renderToStaticMarkup(
       <g>
         {s.bg && <circle cx={300} cy={300} r={300} fill={s.bg} />}

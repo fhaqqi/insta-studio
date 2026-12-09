@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="1200 1920 200 160"><defs><clipPath id="clip420_0_1">
+<rect width="200" height="160" fill="white" transform="translate(1200 1920)" />
+</clipPath>
+<clipPath id="clip421_0_1">
+<rect width="200" height="160" fill="white" transform="translate(1200 1920)" />
+</clipPath>
+</defs><g id="Form Cue/Grip and Setup_23" clip-path="url(#clip420_0_1)">
+<g id="Art_199" clip-path="url(#clip421_0_1)">
+<rect width="200" height="160" transform="translate(1200 1920)" fill="white" />
+<g id="Figure_189">
+<rect id="Floor_78" x="1210" y="2070" width="180" height="4" rx="2" fill="#D6D2CB" />
+<rect id="Rail stand_2" x="1306.18" y="2026.38" width="6" height="43.6156" rx="2" fill="#8A93A3" />
+<rect id="Foot_20" x="1299.18" y="2066" width="20" height="4" rx="2" fill="#6B7482" />
+<path id="Rail_6" d="M1309.18 2026.38L1406.89 1950.04" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#8A93A3" />
+<path id="Sled_2" d="M1328.58 1996L1338.85 1999.39" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#6B7482" />
+<circle id="Plate shade_20" cx="1337.15" cy="1984.22" r="13" fill="#46587A" />
+<circle id="Plate_20" cx="1336.36" cy="1984.84" r="12" fill="#5A6E92" />
+<circle id="Horn_2" cx="1336.36" cy="1984.84" r="3.5" fill="#8A93A3" />
+<path id="Footplate_2" d="M1333.51 2002.3L1313.8 1977.08" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#6B7482" />
+<path id="Back pad_6" d="M1272.5 2045.14L1230.1 2018.65" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#3C4D6C" />
+<rect id="Seat pad_8" x="1262" y="2038" width="28" height="7" rx="3.5" fill="#3C4D6C" />
+<rect id="Seat post_8" x="1273" y="2044" width="6" height="26" rx="2" fill="#8A93A3" />
+<rect id="Foot_21" x="1262" y="2066" width="28" height="4" rx="2" fill="#6B7482" />
+<path id="Back leg_2" d="M1236.99 2026.49V2068" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#8A93A3" />
+<rect id="Foot_22" x="1228.99" y="2066" width="16" height="4" rx="2" fill="#6B7482" />
+</g>
+</g>
+</g>
+</svg>

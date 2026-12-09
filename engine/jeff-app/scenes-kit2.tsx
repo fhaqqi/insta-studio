@@ -44,6 +44,16 @@ const EqG: React.FC<{ name: string; x: number; y: number; w: number; bare?: bool
   <g transform={`translate(${x} ${y}) scale(${w / 40})`}><g fill="none" dangerouslySetInnerHTML={{ __html: eqInner(name, bare) }} /></g>
 );
 
+// The art at 600 px with some of its shapes left out (drop: a pattern over the raw SVG elements).
+const EqDrop: React.FC<{ name: string; drop: RegExp }> = ({ name, drop }) => (
+  <g transform="scale(15)"><g fill="none" dangerouslySetInnerHTML={{ __html: eqInner(name, false).replace(drop, "") }} /></g>
+);
+// Only some shapes of the art (keep: a pattern over the raw SVG elements), inside the art's own group transform.
+const EqPick: React.FC<{ name: string; keep: RegExp }> = ({ name, keep }) => {
+  const inner = eqInner(name, false);
+  const tr = (inner.match(/<g transform="([^"]+)"/) ?? [])[1] ?? "";
+  return <g transform="scale(15)"><g transform={tr} dangerouslySetInnerHTML={{ __html: (inner.match(keep) ?? []).join("") }} /></g>;
+};
 // A round machine pad (the art's grey roller) drawn again over a limb that it holds down.
 const Pad: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => (
   <g><circle cx={x} cy={y} r={r} fill="#7A7D86" /><circle cx={x} cy={y} r={r * 0.44} fill="#8B8E99" /></g>
@@ -177,9 +187,13 @@ export const SCENES: Scene[] = [
   kit("preacher-curl-bench", (
     <g>
       <EqG name="preacher-curl-bench" x={0} y={0} w={600} />
-      {side(298, 470, 3.0, (u) => ({
-        hip: u(283, 236), torso: -58, arm: 0, hands: [u(455, 150), u(449, 154)], elbowDir: [[0.4, 1], [0.4, 1]],
-        feet: [...u(298, 445), ...u(290, 445)] as any, head: 16, shadow: [88, 22],
+      {/* Seated on the seat, chest at the top of the pad, upper arm along the pad, curling up (Fahad, 2026-12-09:
+          Jeff sits in the machine, sized to it). */}
+      {side(330, 466, 5.0, (u) => ({
+        // Fahad, 2026-12-09: Jeff large against the machine (the fit makes the machine smaller), sitting at a moderate lean (not folded over), armpits at the pad top, so both arms lie down along the pad
+        // (upper arm and forearm on it, elbow resting), dumbbell at the low end of the pad.
+        torsoLen: 54, propOver: true, hip: u(180, 292), torso: -49, arm: 0, hands: [u(496, 300), u(490, 304)], elbowDir: [[0.5, 1], [0.5, 1]],
+        feet: [...u(430, 426), ...u(422, 426)] as any, head: 18, shadow: null,
         handProps: [<Dumbbell across={false} r={6} y={3} />, null],
       }))}
     </g>
@@ -225,8 +239,8 @@ export const SCENES: Scene[] = [
   kit("shoulder-press", (
     <g>
       <EqG name="shoulder-press" x={0} y={0} w={600} />
-      {side(432, 465, 3.0, (u) => ({
-        hip: u(328, 343), torso: -96, arm: 0, hands: [u(394, 192), u(388, 194)], elbowDir: [[-0.3, 1], [-0.3, 1]],
+      {side(432, 465, 2.6, (u) => ({
+        hip: u(326, 352), torso: -96, arm: 0, hands: [u(394, 192), u(388, 194)], elbowDir: [[-0.3, 1], [-0.3, 1]],
         feet: [...u(432, 440), ...u(424, 440)] as any, head: 0, shadow: null,
       }))}
     </g>
@@ -244,30 +258,38 @@ export const SCENES: Scene[] = [
     </g>
   )),
 
-  // Standing under the bar, bar on the upper back, hands beside the shoulders.
+  // Standing in the machine under the bar, bar on the upper back, hands on the bar beside the shoulders.
+  // Jeff stands inside the frame (Fahad, 2026-12-09: he is in the machine, not a layer in front of it): the
+  // art first, then Jeff, then the near guide rod and its stops again over him. The bar's plate
+  // is drawn end-on over his upper back, like the squat rack's (centre 300, 228); the art's own plate is left out.
   kit("smith-machine", (
     <g>
-      <EqG name="smith-machine" x={0} y={0} w={600} />
-      {side(322, 497, 2.2, (u) => ({
-        hip: [u(318, 0)[0], 72], torso: -88, arm: 0, hands: [u(292, 232), u(288, 234)], elbowDir: [[-1, 0.6], [-1, 0.6]],
-        head: 0, shadow: [84, 26],
+      <EqDrop name="smith-machine" drop={/<circle cx="70" cy="215\.(2|199)"[^>]*\/>/g} />
+      {side(290, 490, 2.13, (u) => ({
+        hip: u(290, 324), torso: -88, arm: 0, hands: [u(278, 226), u(274, 228)], elbowDir: [[0.3, 1], [0.3, 1]],
+        feet: [...u(294, 473), ...u(286, 473)] as any, head: 0, shadow: null,
       }), { flip: true })}
+      <EqPick name="smith-machine" keep={/<rect x="(69\.5765|69\.7177|68\.8706|68\.5882" y="(207\.294|231\.576))"[^>]*\/>/g} />
+      {/* the same loaded bar as the squat rack (Fahad, 2026-12-09): its near plate end-on, on his upper back */}
+      <PlateEnd x={300} y={228} r={38} />
     </g>
   )),
 
-  // Back squat in the rack: thighs level, the bar on the upper back.
+  // Back squat inside the rack: thighs level, the bar on the upper back. Jeff is drawn behind the rack's
+  // uprights, the bar's near plate in front of everything, and the art's racked plate is left out (the bar
+  // is on Jeff). Sized to fit between the uprights (Fahad, 2026-12-09).
   kit("squat-rack", (() => {
-    const j = at(318, 492, 2.4);
+    const j = at(292, 490, 2.0);
     return (
       <g>
-        <EqG name="squat-rack" x={0} y={0} w={600} />
         <j.On>
           {/* Jeff faces left (Fahad, 2026-12-09): the squat mirrored across x 86. */}
           <g transform="translate(172 0) scale(-1 1)">
-            <S p={{ hip: [64, 101], torso: -47, arm: 0, hands: [[85, 70], [82, 71]], elbowDir: [[-0.4, 1], [-0.4, 1]], feet: [88, 142, 83, 142], shadow: [84, 26], head: 6 }} />
-            <PlateEnd x={84} y={66} r={16} />
+            <S p={{ hip: [64, 101], torso: -47, arm: 0, hands: [[85, 70], [82, 71]], elbowDir: [[-0.4, 1], [-0.4, 1]], feet: [88, 142, 83, 142], shadow: null, head: 6 }} />
           </g>
         </j.On>
+        <EqDrop name="squat-rack" drop={/<circle cx="25\.6471"[^>]*\/>/g} />
+        <j.On><g transform="translate(172 0) scale(-1 1)"><PlateEnd x={84} y={66} r={18} /></g></j.On>
       </g>
     );
   })()),

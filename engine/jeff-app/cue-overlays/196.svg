@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="800 1920 200 160"><defs><clipPath id="clip417_0_1">
+<rect width="200" height="160" fill="white" transform="translate(800 1920)" />
+</clipPath>
+<clipPath id="clip416_0_1">
+<rect width="200" height="160" fill="white" transform="translate(800 1920)" />
+</clipPath>
+</defs><g id="Form Cue/Grip and Setup_21" clip-path="url(#clip416_0_1)">
+<g id="Art_197" clip-path="url(#clip417_0_1)">
+<rect width="200" height="160" transform="translate(800 1920)" fill="white" />
+<g id="Figure_187">
+<rect id="Floor_77" x="810" y="2070" width="180" height="4" rx="2" fill="#D6D2CB" />
+<rect id="Rail stand" x="900.98" y="2030.45" width="6" height="39.5522" rx="2" fill="#8A93A3" />
+<rect id="Foot_17" x="893.98" y="2066" width="20" height="4" rx="2" fill="#6B7482" />
+<path id="Rail_5" d="M903.98 2030.45L1001.69 1954.11" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#8A93A3" />
+<path id="Sled" d="M923.381 2000.06L933.651 2003.46" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#6B7482" />
+<circle id="Plate shade_19" cx="931.949" cy="1988.29" r="13" fill="#46587A" />
+<circle id="Plate_19" cx="931.16" cy="1988.9" r="12" fill="#5A6E92" />
+<circle id="Horn" cx="931.16" cy="1988.9" r="3.5" fill="#8A93A3" />
+<path id="Footplate" d="M928.31 2006.36L908.6 1981.15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#6B7482" />
+<path id="Back pad_5" d="M872.5 2045.14L830.1 2018.65" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#3C4D6C" />
+<rect id="Seat pad_7" x="862" y="2038" width="28" height="7" rx="3.5" fill="#3C4D6C" />
+<rect id="Seat post_7" x="873" y="2044" width="6" height="26" rx="2" fill="#8A93A3" />
+<rect id="Foot_18" x="862" y="2066" width="28" height="4" rx="2" fill="#6B7482" />
+<path id="Back leg" d="M836.99 2026.49V2068" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#8A93A3" />
+<rect id="Foot_19" x="828.992" y="2066" width="16" height="4" rx="2" fill="#6B7482" />
+</g>
+</g>
+</g>
+</svg>

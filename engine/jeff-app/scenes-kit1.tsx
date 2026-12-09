@@ -28,11 +28,37 @@ const EqK: React.FC<{ name: string; x?: number; y?: number; w?: number }> = ({ n
   </g>
 );
 
+// Only some shapes of the art (keep: a pattern over the raw SVG elements), at 600 px in the art's own transform.
+const EqPickK: React.FC<{ name: string; keep: RegExp }> = ({ name, keep }) => {
+  const inner = eqInner(name);
+  const tr = (inner.match(/<g transform="([^"]+)"/) ?? [])[1] ?? "";
+  return <g transform="scale(15)"><g transform={tr} dangerouslySetInnerHTML={{ __html: (inner.match(keep) ?? []).join("") }} /></g>;
+};
+// A barbell seen straight from the front: chrome bar, and on each end a red plate seen edge-on and its collar.
+const FlatBarbell: React.FC<{ y: number; x0: number; x1: number }> = ({ y, x0, x1 }) => (
+  <g>
+    <rect x={x0} y={y - 6} width={x1 - x0} height={12} rx={6} fill="#BFC6D0" />
+    <rect x={x0} y={y - 6} width={x1 - x0} height={4} rx={2} fill="#E3E8EE" />
+    {[x0 + 40, x1 - 40].map((cx, i) => (
+      <g key={i}>
+        <rect x={cx - 22} y={y - 84} width={44} height={168} rx={14} fill="#CF2E31" />
+        <rect x={cx - (i ? -12 : 22)} y={y - 84} width={10} height={168} rx={5} fill="#B73A3C" />
+        <rect x={cx + (i ? -34 : 22)} y={y - 16} width={12} height={32} rx={4} fill="#8C8C8C" />
+      </g>
+    ))}
+  </g>
+);
 type U = (X: number, Y: number) => P;
 // Jeff (side) on the 600 px picture at scale s. pose(u) gets the px -> figure-unit converter.
 const JS = (s: number, pose: (u: U) => JeffPose, effort = 0) => {
   const j = at(0, 0, s);
   return <j.On><S p={pose(j.u)} effort={effort} /></j.On>;
+};
+// Same, facing left: u gives mirrored figure units, so the points stay in picture px.
+const JSL = (s: number, pose: (u: U) => JeffPose, effort = 0) => {
+  const j = at(0, 0, s);
+  const u: U = (X, Y) => { const q = j.u(X, Y); return [172 - q[0], q[1]]; };
+  return <j.On><S p={pose(u)} effort={effort} flip /></j.On>;
 };
 const JF = (s: number, pose: (u: U) => JeffFrontPose, effort = 0) => {
   const j = at(0, 0, s);
@@ -49,11 +75,13 @@ export const SCENES: Scene[] = [
     hip: u(300, 350), torso: -60, arm: 0, hands: [u(352, 236), u(346, 238)], elbowDir: [[1, 0.6], [1, 0.6]],
     feet: ft(u(410, 442), u(402, 442)), shadow: null, head: 5,
   }), 0.6)),
-  // Jeff faces left, toward the weight stack: the pose mirrored across his hip line (Fahad, 2026-12-09).
-  kit("assisted-pull-up-and-dip", <g transform="translate(644 0) scale(-1 1)">{JS(2.0, (u) => ({
-    hip: u(322, 288), torso: -86, arm: 0, hands: [u(392, 142), u(386, 146)], elbowDir: [[1, 0], [1, 0]],
-    feet: ft(u(262, 360), u(256, 360)), footRot: [80, 80], shadow: null, head: -15,
-  }))}</g>),
+  // Jeff faces left, toward the weight stack (Fahad, 2026-12-09). He kneels on the knee pad, shins hanging back
+  // off its end, and both hands grip the pull-up handles that hang from the top beam (grip at 405, 148).
+  // The near dip handle is drawn again over him, so he is in the machine, not in front of it.
+  kit("assisted-pull-up-and-dip", <g>{JSL(2.0, (u) => ({
+    hip: u(380, 292), torso: -90, arm: 0, hands: [u(404, 150), u(400, 152)], elbowDir: [[-1, 0], [-1, 0]],
+    feet: ft(u(436, 380), u(430, 380)), footRot: [80, 80], shadow: null, head: 8,
+  }))}<EqPickK name="assisted-pull-up-and-dip" keep={/<rect x="(216\.636|224\.71|225\.047|223\.903|224\.307)"[^>]*\/>/g} /></g>),
   kit("back-extension", JS(2.75, (u) => {
     // Feet planted flat on the slanted foot plate (its top runs at 45 degrees), calves under the roller,
     // thighs on the hip pad (Fahad, 2026-12-09).
@@ -79,8 +107,8 @@ export const SCENES: Scene[] = [
     hip: u(322, 253), torso: -90, arm: 0, elbow: 90, armFar: 0, elbowFar: 90,
     feet: ft(u(404, 330), u(398, 332)), kneeDir: [[1, 0], [1, 0]], footRot: [15, 15], shadow: null,
   }))),
-  kit("chest-press", JS(3.2, (u) => ({
-    hip: u(295, 322), torso: -95, arm: 0, hands: [u(428, 200), u(424, 202)], elbowDir: [[0, 1], [0, 1]],
+  kit("chest-press", JS(2.75, (u) => ({
+    hip: u(300, 330), torso: -95, arm: 0, hands: [u(428, 200), u(424, 202)], elbowDir: [[0, 1], [0, 1]],
     feet: ft(u(420, 424), u(410, 424)), shadow: null,
   }))),
   kit("dumbbell-rack", JS(2.8, (u) => ({
@@ -105,10 +133,11 @@ export const SCENES: Scene[] = [
     feet: ft(u(418, 440), u(412, 442)), kneeDir: [[1, -0.6], [1, -0.6]], shadow: null,
   }))),
   // Barbell: back squat from the front, the bar across the upper back.
-  kit("barbell", JF(3.0, (u) => ({
+  // A flat, straight-on barbell behind his shoulders (Fahad, 2026-12-09: the art's bar was drawn at a slant).
+  kit("barbell", <g><FlatBarbell y={302} x0={70} x1={530} />{JF(3.0, (u) => ({
     hip: u(300, 437), arms: [40, 40], hands: [u(222, 300), u(378, 300)], elbowDir: [[-1, 1], [1, 1]],
     feet: ft(u(255, 575), u(345, 575)), kneeOut: 0.6, shadow: null,
-  }), 0.3), { x: 0, y: 12, w: 600 }),
+  }), 0.3)}</g>, null),
   // Battle ropes: half squat, waves with one hand up and one down. Picture coords = the old picture's.
   kit("battle-ropes", JS(2.6, (u) => ({
     hip: u(55, 330), torso: -35, arm: 0, hands: [u(193, 355), u(188, 300)], elbowDir: [[0, 1], [0, 1]],
@@ -138,8 +167,9 @@ export const SCENES: Scene[] = [
     feet: ft(u(430, 521), u(180, 492)), footRot: [0, 50], kneeDir: [[1, 0], [0, 1]], shadow: null,
   })), { x: 178, y: 435, w: 171 }),
   // Hip thrust machine: upper back on the pad, hips up under the pad, feet on the base.
+  // Bottom of the thrust: hips resting on the seat, upper back on the pad (Fahad, 2026-12-09: as the old one).
   kit("hip-thrust-machine", JS(2.8, (u) => ({
-    hip: u(322, 236), torso: 174, arm: 0, hands: [u(300, 222), u(294, 224)], elbowDir: [[0, -1], [0, -1]],
+    hip: u(302, 290), torso: -163, arm: 0, hands: [u(300, 270), u(294, 272)], elbowDir: [[0, -1], [0, -1]],
     feet: ft(u(430, 323), u(422, 323)), kneeDir: [[0.3, -1], [0.3, -1]], shadow: null, head: -80,
   }))),
   // Incline bench: dumbbell press, arms straight up.

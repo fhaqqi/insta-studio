@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="0 1920 200 160"><defs><clipPath id="clip409_0_1">
+<rect width="200" height="160" fill="white" transform="translate(0 1920)" />
+</clipPath>
+<clipPath id="clip408_0_1">
+<rect width="200" height="160" fill="white" transform="translate(0 1920)" />
+</clipPath>
+</defs><g id="Form Cue/Grip and Setup_17" clip-path="url(#clip408_0_1)">
+<g id="Art_193" clip-path="url(#clip409_0_1)">
+<rect width="200" height="160" transform="translate(0 1920)" fill="white" />
+<g id="Figure_183">
+<rect id="Floor_75" x="10" y="2070" width="180" height="4" rx="2" fill="#D6D2CB" />
+<rect id="Upright_6" x="34" y="1950" width="6" height="120" rx="3" fill="#8A93A3" />
+<rect id="Foot_13" x="26" y="2066" width="22" height="4" rx="2" fill="#6B7482" />
+<path id="Pad bar_3" d="M37 1996L48 1999" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#8A93A3" />
+<path id="Back pad_3" d="M51 2022L45 1976" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke="#3C4D6C" />
+<rect id="Seat post_5" x="61" y="2032" width="6" height="38" rx="2" fill="#8A93A3" />
+<rect id="Foot_14" x="50" y="2066" width="28" height="4" rx="2" fill="#6B7482" />
+<rect id="Seat frame_3" x="37" y="2036" width="59" height="5" rx="2.5" fill="#8A93A3" />
+<rect id="Seat pad_5" x="48" y="2026" width="44" height="7" rx="3.5" fill="#3C4D6C" />
+<path id="Pivot stand" d="M94 2036L96 2023" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#8A93A3" />
+</g>
+</g>
+</g>
+</svg>
