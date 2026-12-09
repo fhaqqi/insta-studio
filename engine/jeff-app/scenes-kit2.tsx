@@ -235,9 +235,10 @@ export const SCENES: Scene[] = [
   // Pushing the sled: body leaning in, hands on the posts, back leg driving.
   kit("sled", (
     <g>
-      <EqG name="sled" x={185} y={105} w={450} />
+      {/* The sled drawn smaller next to Jeff (Fahad, 2026-12-09: it was too big), scaled about the floor under its handle. */}
+      <g transform="translate(270 426) scale(0.7) translate(-270 -426)"><EqG name="sled" x={185} y={105} w={450} /></g>
       {side(150, 426, 1.7, (u) => ({
-        hip: [70, 80], torso: -38, arm: 0, hands: [u(270, 232), u(266, 236)], elbowDir: [[0, 1], [0, 1]],
+        hip: [70, 80], torso: -38, arm: 0, hands: [u(270, 290), u(266, 294)], elbowDir: [[0, 1], [0, 1]],
         feet: [86, 142, 28, 137], footRot: [0, 40], head: 40, shadow: [72, 40],
       }))}
     </g>
