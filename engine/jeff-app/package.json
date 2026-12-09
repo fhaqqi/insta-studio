@@ -1,0 +1,13 @@
+{
+  "name": "jeff-app-export",
+  "private": true,
+  "description": "Renders the Kettlebud app's Jeff pictures (ios/assets/ui/jeff-*.png and a few SVGs) from the one Jeff rig in ../template/src/characters/Jeff.tsx.",
+  "scripts": {
+    "export": "node export.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  }
+}
