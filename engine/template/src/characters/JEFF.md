@@ -140,7 +140,7 @@ old Jeff layers and draws the rig's Jeff in the same layer position. The `lesson
 (`lessons.tsx` lists them all) give per block the old layers to cut (`cut`: Figma id, `@g:N` or
 `@kids:N:a-b`), layers inside the cut to keep (`keep`; green `#159447` arrows are kept by
 themselves), the drawing, and the place: `auto` fits the old figure's box, `page` uses the block
-units. Gym-goers keep their own tee colour (`recolor`). Flat image blocks use `cover` and `box`.
+units; `floor` (a rect id) stands an `auto` drawing on that rect, e.g. the treadmill belt. Gym-goers keep their own tee colour (`recolor`). Flat image blocks use `cover` and `box`. Hands and feet must touch what holds them (floor, belt, box): check this after each change (Fahad, 2026-12-10).
 `lesson-lib.tsx` has the shared helpers (`page`, `side`, `pushUp`).
 
 ```
