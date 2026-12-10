@@ -141,7 +141,13 @@ for (const file of files) {
       const [ox, oy, ow, oh] = bbox(oldParts, defs);
       const [nx, ny, nw, nh] = bbox(it.markup);
       const k = (oh / nh) * it.scale;
-      const cx = ox + ow / 2 + it.dx, bottom = oy + oh + it.dy;
+      let floorY = null;
+      if (it.floor) {
+        const m = new RegExp(`<rect id="${it.floor}"[^>]*?\\by="([-\\d.]+)"`).exec(svg);
+        if (!m) throw new Error(`${it.file}: no rect ${it.floor} for floor`);
+        floorY = Number(m[1]);
+      }
+      const cx = ox + ow / 2 + it.dx, bottom = (floorY ?? oy + oh) + it.dy;
       const tx = cx - (nx + nw / 2) * k, ty = bottom - (ny + nh) * k;
       g = `<g id="Jeff (rig)" transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})">${it.markup}</g>`;
     }

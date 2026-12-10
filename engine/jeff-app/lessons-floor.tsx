@@ -15,11 +15,22 @@ const pin = (k: number, mir: boolean, fig: P, pg: P, pose: JeffPose) => {
 const rad = (d: number) => (d * Math.PI) / 180;
 const along = (o: P, a: number, l: number): P => [o[0] + Math.cos(rad(a)) * l, o[1] + Math.sin(rad(a)) * l];
 
-// Glute bridge (scenes-floor): hips up in a line from the knees to the shoulders, arms flat on the floor,
-// head toward -x. Figure floor y 150; hip at x 64.
-const bridge = (): JeffPose => {
-  const hip: P = [64, 118]; const torso = 165; const sh = along(hip, torso, 39);
-  return { hip, torso, arm: 0, hands: [[sh[0] + 42, 144], [sh[0] + 38, 144]], elbowDir: [[0, 1], [0, 1]], feet: [110, 142, 105, 142], kneeDir: [[0, -1], [0, -1]], head: -95 };
+// Glute bridge: the approved Form cue bridge (cues-a.tsx, cue-bridge-*-good): upper back and shoulders on the
+// floor, hips up in a line from the knees, arms flat on the floor (they do not hold him up), head down on the floor
+// (Fahad 2026-12-10: bring the upper back down to the floor). Head toward -x. Figure floor y 150; hip at x 64.
+const bridge = (torso = 152): JeffPose => {
+  const BS_Y = 138.6;
+  const H: P = [64, 0]; const Sj: P = [64 - Math.cos(rad(torso + 180)) * 45, BS_Y];
+  H[1] = BS_Y + Math.sin(rad(torso + 180)) * 45;
+  let phi = 180;
+  for (let i = 0; i < 60; i++) { const c = along(Sj, phi, 23); const y = c[1] - Math.cos(rad(phi)); phi += (y - 135) * 0.8; }
+  const sh = along(Sj, torso + 180, 6); // arm root
+  const reach = Math.sqrt(44.6 ** 2 - (145.3 - sh[1]) ** 2);
+  const A: P = [H[0] + 36, 142];
+  return {
+    hip: H, torso, neck: phi - torso, arm: 0, hands: [[sh[0] + reach, 145.3], [sh[0] + reach - 3, 145.8]], elbowDir: [[0, -1], [0, -1]],
+    feet: [A[0], A[1], A[0] - 4, A[1]], kneeDir: [[0, -1], [0, -1]], head: -92,
+  };
 };
 // Forearm plank (scenes-floor): elbows under the shoulders, body straight, head down along the spine. Faces +x.
 const forearmPlank = (): JeffPose => {
@@ -44,7 +55,7 @@ export const LESSONS: LessonJeff[] = [
     })()),
   },
   // s3-l8h glute bridge under the dashed cue line (head on the left)
-  { file: "s3-l8h/A_s3-l8h_3_0", cut: ["Figure · approved parts_3"], place: "page", draw: pin(1.18, false, [64, 150], [266, 1726], bridge()) },
+  { file: "s3-l8h/A_s3-l8h_3_0", cut: ["Figure · approved parts_3"], place: "page", draw: pin(1.18, false, [64, 150], [205, 1726], bridge(163)) },
   // s3-l8h forearm plank under the dashed cue line (faces left)
   { file: "s3-l8h/A_s3-l8h_4_0", cut: ["Figure · approved parts_4"], place: "page", draw: pin(1.12, true, [60, 150], [198, 2151], forearmPlank()) },
   // s3-l8h dead bug (head on the left)

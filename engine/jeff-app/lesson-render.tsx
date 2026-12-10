@@ -20,6 +20,9 @@ export type LessonJeff = {
   // "clear" (masked out of the image), and fit the new drawing into box (x, y, w, h: same height, bottom, centre x).
   cover?: [number, number, number, number, string];
   box?: [number, number, number, number];
+  // auto place only: put the drawing's bottom on the top edge of this rect (Figma id) instead of the old figure's bottom,
+  // e.g. a treadmill belt, so the feet stand on it
+  floor?: string;
   recolor?: Record<string, string>; // swap rig colours in the drawing (other people's tees: "#2f9fd6" tee, "#2582b4" its shade)
 };
 
@@ -31,7 +34,7 @@ export function run(L: LessonJeff[]) {
     let markup = renderToStaticMarkup(<g>{l.draw}</g>);
     for (const [a, b] of Object.entries(l.recolor ?? {})) markup = markup.split(a).join(b);
     if (l.white) markup = markup.replace(/fill="#ffffff"/g, 'fill="#e3e8ef"');
-    return { file: l.file, cut: l.cut, keep: l.keep ?? [], place: l.place ?? "auto", scale: l.scale ?? 1, dx: l.dx ?? 0, dy: l.dy ?? 0, cover: l.cover ?? null, box: l.box ?? null, markup };
+    return { file: l.file, cut: l.cut, keep: l.keep ?? [], place: l.place ?? "auto", scale: l.scale ?? 1, dx: l.dx ?? 0, dy: l.dy ?? 0, cover: l.cover ?? null, box: l.box ?? null, floor: l.floor ?? null, markup };
   });
   fs.writeFileSync(out, JSON.stringify(res));
 }

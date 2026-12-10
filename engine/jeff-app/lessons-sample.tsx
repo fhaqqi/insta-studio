@@ -8,7 +8,7 @@ export const LESSONS: LessonJeff[] = [
   // s1-l5 push-up ladder: hands on a 24 in box, a 12 in box, the floor (faces left)
   { file: "s1-l5/A_s1-l5_4_0", cut: ["@g:7"], place: "page", draw: pushUp(0.55, true, [86, 109], [64, 78], 81) },
   { file: "s1-l5/A_s1-l5_4_0", cut: ["@g:9"], place: "page", draw: pushUp(0.55, true, [203, 109], [171, 87], 99, 138) },
-  { file: "s1-l5/A_s1-l5_4_0", cut: ["@g:11"], place: "page", draw: pushUp(0.55, true, [324, 109], [294, 95], 117) },
+  { file: "s1-l5/A_s1-l5_4_0", cut: ["@g:11"], place: "page", draw: pushUp(0.55, true, [324, 109], [294, 98], 117) },
   // s2-l7 T-shirt study: Jeff in a bright yellow tee, eyes all round him
   {
     file: "s2-l7/A_s2-l7_1_0", cut: ["@kids:0:0-0", "@kids:0:49-90"],
