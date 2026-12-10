@@ -8,7 +8,9 @@ import path from "node:path";
 // him: arrows, lines, badge) with the rig's Jeff drawn between them, in the 200 x 160 Figma frame units.
 export type Cue = {
   name: string; // app file name without .png, e.g. cue-squat-heels-down-good
-  cell: number; // under-layer cell in cue-overlays/ (the over layer is cell + 1)
+  cell?: number; // under-layer cell in cue-overlays/ (the over layer is cell + 1)
+  under?: string; // or: own SVG markup under Jeff (frame units), for cues with no Figma cell (cues-own.tsx)
+  over?: string; // and own SVG markup over Jeff
   draw: React.ReactNode; // Jeff (and his hand props), in frame units: floor y 150, same as the rig
   front?: React.ReactNode; // optional extra drawn over the over layer (rare)
 };
@@ -29,7 +31,7 @@ export function runCues(CUES: Cue[], overlays: string) {
     // tint it light grey here so the shoe shape shows (the app thumbnails keep white shoes on their discs).
     const jeff = renderToStaticMarkup(<g>{c.draw}</g>).replace(/fill="#ffffff"/g, 'fill="#e3e8ef"');
     const front = c.front ? renderToStaticMarkup(<g>{c.front}</g>) : "";
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="320" viewBox="0 0 200 160"><rect width="200" height="160" fill="#fff"/>${cellSvg(overlays, c.cell)}<g id="jeff">${jeff}</g>${cellSvg(overlays, c.cell + 1)}${front}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="320" viewBox="0 0 200 160"><rect width="200" height="160" fill="#fff"/>${c.cell !== undefined ? cellSvg(overlays, c.cell) : c.under ?? ""}<g id="jeff">${jeff}</g>${c.cell !== undefined ? cellSvg(overlays, c.cell + 1) : c.over ?? ""}${front}</svg>`;
     fs.writeFileSync(path.join(outDir, `${c.name}.svg`), svg);
     // Jeff alone, for Figma (same frame units)
     fs.writeFileSync(path.join(outDir, `${c.name}.jeff.svg`), `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="0 0 200 160">${jeff}</svg>`);

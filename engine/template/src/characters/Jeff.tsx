@@ -260,6 +260,7 @@ export type JeffFrontPose = {
   handProps?: [React.ReactNode, React.ReactNode]; // at each wrist (a, b), local +y along the forearm
   footUp?: [number, number]; // raise one shoe's toe to the viewer (march): 0..1. Default 0
   shrug?: number; // shoulders lifted toward the ears, figure units (about 0..6). Default 0
+  foreLen?: [number, number]; // forearm length factor (a, b): < 1 = forearm toward the camera (top views). Default 1
 };
 
 const FrontHead: React.FC<{ effort: number; eyes: number }> = ({ effort, eyes }) => {
@@ -329,7 +330,9 @@ export const JeffFront: React.FC<{ p: JeffFrontPose; f?: number; effort?: number
   // Front arm angles: mirror the side for limb a, then reuse the side-view chain.
   const armF = (o: P, phi: number, bend: number, target: P | null | undefined, pref: P, s: -1 | 1): P[] => {
     const tilt = (p.lean ?? 0) * s; // the shoulders turn with the lean
-    return armChain(o, s * (phi + tilt), s * bend, target, pref);
+    const a = armChain(o, s * (phi + tilt), s * bend, target, pref);
+    const k = p.foreLen?.[s < 0 ? 0 : 1] ?? 1;
+    return k === 1 ? a : [a[0], a[1], add(a[1], [a[2][0] - a[1][0], a[2][1] - a[1][1]], k)];
   };
   const aA = armF(shA, p.arms[0], el[0], p.hands?.[0], ed[0], -1);
   const aB = armF(shB, p.arms[1], el[1], p.hands?.[1], ed[1], 1);
