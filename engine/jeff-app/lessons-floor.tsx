@@ -17,8 +17,9 @@ const along = (o: P, a: number, l: number): P => [o[0] + Math.cos(rad(a)) * l, o
 
 // Glute bridge: the approved Form cue bridge (cues-a.tsx, cue-bridge-*-good): upper back and shoulders on the
 // floor, hips up in a line from the knees, arms flat on the floor (they do not hold him up), head down on the floor
-// (Fahad 2026-12-10: bring the upper back down to the floor). Head toward -x. Figure floor y 150; hip at x 64.
-const bridge = (torso = 152): JeffPose => {
+// (Fahad 2026-12-10: bring the upper back down to the floor; both lesson bridges use the same pose, one mirrored). Head toward -x.
+// Figure floor y 150; hip at x 64.
+const bridge = (torso = 163): JeffPose => {
   const BS_Y = 138.6;
   const H: P = [64, 0]; const Sj: P = [64 - Math.cos(rad(torso + 180)) * 45, BS_Y];
   H[1] = BS_Y + Math.sin(rad(torso + 180)) * 45;
@@ -45,7 +46,7 @@ const deadBug = (): JeffPose => {
 
 export const LESSONS: LessonJeff[] = [
   // s3-l8h glute bridge on a mat (title block; Jeff faces left: head on the right)
-  { file: "s3-l8h/A_s3-l8h_1_0", cut: ["@g:6"], place: "page", draw: pin(1.3, true, [64, 150], [118, 287], bridge()) },
+  { file: "s3-l8h/A_s3-l8h_1_0", cut: ["@g:6"], place: "page", draw: pin(1.3, true, [64, 150], [118, 287], bridge(163)) },
   // s3-l8h squat to a chair: hips just over the seat, arms reach forward (faces left)
   {
     file: "s3-l8h/A_s3-l8h_2_0", cut: ["Figure · approved parts_2"], place: "page",
